@@ -1,0 +1,507 @@
+<!DOCTYPE html><html lang="th"><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MRA-Pro OPD/ER — ลำปาง</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Sarabun',sans-serif;background:#f1f5f9;color:#1e293b;font-size:12px}
+#app{max-width:980px;margin:0 auto;padding:4px 6px}
+.form-hdr{background:#fff;border:1px solid #ccc;border-radius:6px;padding:6px 10px;margin-bottom:5px}
+.form-hdr .tb{text-align:center;border-bottom:1px solid #e2e8f0;padding-bottom:3px;margin-bottom:4px}
+.form-hdr .tb h2{font-size:12px;font-weight:700;margin:0}.form-hdr .tb small{font-size:9px;color:#94a3b8}
+.r{display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin-bottom:3px}
+.r label{font-weight:600;font-size:11px;color:#555;white-space:nowrap}
+.r input[type=text],.r select{padding:2px 4px;border:1px solid #aaa;border-radius:3px;font-size:11px;font-family:inherit}
+.di{display:inline-flex;align-items:center;gap:2px}
+.di input[type=date]{padding:2px 2px;border:1px solid #aaa;border-radius:3px;font-size:10.5px;font-family:inherit;width:120px}
+.di .be{font-size:8.5px;color:#16a34a;font-weight:700}
+.sep{width:1px;height:16px;background:#ddd;margin:0 2px}
+.rg{display:flex;gap:5px}.rg label{font-weight:400;display:flex;align-items:center;gap:2px;cursor:pointer;font-size:11px}
+.tabs{display:flex;justify-content:center;gap:3px;margin:3px 0 4px}
+.tabs button{padding:5px 14px;border:none;border-radius:5px 5px 0 0;font-size:11px;font-weight:700;cursor:pointer;background:#e2e8f0;color:#64748b;font-family:inherit}.tabs button.on{background:#1e3a5f;color:#fff}
+.cd{background:#fff;border:1px solid #ddd;border-radius:5px;padding:5px 8px;margin-bottom:5px}
+table.mt{border-collapse:collapse;width:100%}table.mt th{background:#8b0000;color:#fff;padding:2px 1px;border:1px solid #600;font-size:8.5px;text-align:center;font-weight:600}table.mt td{border:1px solid #bbb;padding:1px;font-size:10px}
+.sc{cursor:pointer;text-align:center;font-weight:700;font-size:12px;min-width:24px;padding:1px 0;user-select:none}.sc:hover{background:#dbeafe!important}.sc.p1{background:#d4edda;color:#155724}.sc.p0{background:#f8d7da;color:#721c24}.sc.pn{background:#fff3cd;color:#856404}.sc.dis{background:#e9e9e9;color:#999;cursor:default}.sc.dis:hover{background:#e9e9e9!important}.sc.na{background:#fff3cd;color:#856404;cursor:default}.sc.na:hover{background:#fff3cd!important}
+.nt{cursor:pointer;padding:1px;text-align:center;font-size:9px;font-weight:600;user-select:none;border:1px solid #bbb}.nt:hover{background:#fff3cd}.nt.on{background:#fff3cd;color:#856404}.nt.ms{background:#f8d7da;color:#721c24}
+.totbar{display:flex;gap:10px;padding:5px 8px;background:#f0f4f8;border-radius:5px;border:1px solid #cbd5e1;margin-bottom:4px;flex-wrap:wrap;align-items:center;font-size:10px;color:#64748b}
+.btn{padding:5px 14px;border:none;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}.btn-p{background:linear-gradient(135deg,#1e3a5f,#2563eb);color:#fff}.btn-s{background:#16a34a;color:#fff}.btn-o{background:#fff;color:#64748b;border:1.5px solid #cbd5e1}
+.msg{text-align:center;padding:5px;background:#dcfce7;border-radius:5px;color:#166534;font-weight:700;font-size:11px;margin-bottom:4px}.msg.w{background:#fef3c7;color:#92400e}
+.pov{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:rgba(0,0,0,.12)}.pop{position:fixed;z-index:101;background:#fff;border-radius:8px;box-shadow:0 5px 20px rgba(0,0,0,.2);border:2px solid #1e3a5f;padding:10px;max-width:340px;width:90vw}.pop h4{color:#1e3a5f;font-size:12px;margin:2px 0 4px}.pop .det{color:#334155;font-size:11px;line-height:1.6;white-space:pre-line;margin-bottom:8px;max-height:140px;overflow:auto;padding:3px 5px;background:#f8fafc;border-radius:4px;border:1px solid #e2e8f0}.pop .bns{margin-top:4px;padding:3px 5px;background:#f0fdf4;border-radius:4px;font-size:9.5px;color:#166534;white-space:pre-line}
+.pb{padding:5px 12px;border:none;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;opacity:.6;margin:0 2px}.pb.ps{background:#16a34a;color:#fff}.pb.fl{background:#dc2626;color:#fff}.pb.pna{background:#eab308;color:#fff}.pb.sl,.pb:hover{opacity:1;box-shadow:0 0 0 2px rgba(0,0,0,.1)}
+table.rl{border-collapse:collapse;width:100%;font-size:10px}table.rl th{background:#1e3a5f;color:#fff;padding:3px 4px;border:1px solid #334155;font-size:9px;text-align:center}table.rl td{border:1px solid #e2e8f0;padding:2px 3px;text-align:center}table.rl td.hn{color:#2563eb;font-weight:700;cursor:pointer;text-decoration:underline}
+.bar-chart{display:flex;align-items:flex-end;gap:4px;height:160px;padding:6px 0;border-bottom:2px solid #cbd5e1}.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px}.bar-col .bar{width:100%;border-radius:3px 3px 0 0;min-width:16px}.bar-col .lbl{font-size:7.5px;color:#64748b;font-weight:600}.bar-col .val{font-size:8.5px;font-weight:700}
+.del-btn{padding:1px 4px;border:1px solid #fca5a5;background:#fff;border-radius:3px;cursor:pointer;font-size:9px}.del-btn:hover{background:#fee2e2}
+.analysis{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:6px;padding:8px 10px;margin-top:6px;font-size:11px;line-height:1.7;color:#166534}
+.analysis b{color:#15803d}
+@media print{body{background:#fff!important}#app{padding:0}.tabs,.btn,.del-btn,.msg,.pov,.pop{display:none!important}.cd,.form-hdr{border:1px solid #999;page-break-inside:avoid}}
+/* Print form */
+.print-form{display:none}
+@media print{.print-form{display:block!important;page-break-before:always}.no-print{display:none!important}}
+</style>
+</head><body><div id="app"><div class="tabs"><button class="tab on">📝 บันทึก</button><button class="tab">📊 รายงาน (12)</button></div><div class="form-hdr"><div class="tb"><small>แบบตรวจประเมินคุณภาพการบันทึกเวชระเบียนผู้ป่วยนอก/ฉุกเฉิน</small><h2>Medical Record Audit Form (OPD/ER)</h2></div><div class="r"><label>Hcode</label><select><option value="0">10672 รพ.ลำปาง</option><option value="1">11146 รพ.แม่เมาะ</option><option value="2">11147 รพ.เกาะคา</option><option value="3">11148 รพ.เสริมงาม</option><option value="4">11149 รพ.งาว</option><option value="5">11150 รพ.แจ้ห่ม</option><option value="6">11151 รพ.วังเหนือ</option><option value="7">11152 รพ.เถิน</option><option value="8">11153 รพ.แม่พริก</option><option value="9">11154 รพ.แม่ทะ</option><option value="10">11155 รพ.สบปราบ</option><option value="11">11156 รพ.ห้างฉัตร</option><option value="12">11157 รพ.เมืองปาน</option><option value="13">40744 รพ.ค่ายสุรศักดิ์มนตรี</option><option value="14">24711 รพ.เขลางค์นคร-ราม</option><option value="15">11547 รพ.เวชชารักษ์ ลำปาง</option><option value="16">10680 รพ.มะเร็งลำปาง</option><option value="17">-- อื่นๆ --</option></select><input type="text" style="width: 48px;"><label>Hname</label><input type="text" placeholder="ชื่อ-สกุล" style="width: 130px;"><label>HN</label><input type="text" placeholder="HN" style="width: 75px; font-weight: 700;"><label>PID</label><input type="text" placeholder="13 หลัก" style="width: 105px;"></div><div class="r"><span class="rg"><label><input type="radio" name="ct">General case</label><label><input type="radio" name="ct">Chronic case</label><label><input type="radio" name="ct">Psychiatric</label></span><label>Diagnosis</label><input type="text" style="width: 140px;"><div class="sep"></div><span class="rg"><label><input type="radio" name="at">Internal</label><label><input type="radio" name="at">External</label></span></div><div class="r"><span class="di"><label>Visit date</label><input type="date" lang="th-TH"></span><span class="di"><label>Date Audit</label><input type="date" lang="th-TH"><span class="be">(03/06/2569)</span></span><div class="sep"></div><label>ช่วงเวลาที่ตรวจสอบ</label><span class="di"><input type="date" lang="th-TH"></span><label>ถึง</label><span class="di"><input type="date" lang="th-TH"></span></div><div class="r"><span class="di"><label>1st Visit Date</label><input type="date" lang="th-TH"></span><span class="di"><label>Last Visit Date</label><input type="date" lang="th-TH"></span><div class="sep"></div><label>Ward</label><select><option>MRA</option><option>EYE</option><option>ORTHO</option><option>MED</option><option>ENT</option><option>SKIN</option><option>CHN</option><option>SURG</option><option>PT</option><option>DENT</option><option>ER</option><option>ARI</option><option>ENOC</option></select><label>Sub</label><select><option>SUB</option></select><label>Ins</label><select><option>INS</option><option>UC</option><option>SSS</option><option>CSMBS</option></select><div class="sep"></div><label>ว.แพทย์</label><input type="text" style="width: 50px;"></div></div><div class="cd" style="padding: 3px 6px;"><div style="display: flex; gap: 3px; align-items: center; margin-bottom: 1px; font-size: 10.5px; flex-wrap: wrap;"><input type="radio" name="fd" style="margin: 0px;"><span>Documentation inadequate for meaningful review (ข้อมูลไม่เพียงพอ)</span></div><div style="display: flex; gap: 3px; align-items: center; margin-bottom: 1px; font-size: 10.5px; flex-wrap: wrap;"><input type="radio" name="fd" style="margin: 0px;"><span>No significant medical recode issue identified (ไม่มีปัญหาสำคัญ)</span></div><div style="display: flex; gap: 3px; align-items: center; margin-bottom: 1px; font-size: 10.5px; flex-wrap: wrap;"><input type="radio" name="fd" style="margin: 0px;"><span>Certain issue in question specify (มีปัญหา ระบุ)</span></div></div><div style="overflow-x: auto; margin-bottom: 3px;"><table class="mt"><thead><tr><th style="width: 20px;">No</th><th style="min-width: 100px;">Contents</th><th style="width: 24px;">NA</th><th style="width: 24px;">Miss</th><th>ข้อ1</th><th>ข้อ2</th><th>ข้อ3</th><th>ข้อ4</th><th>ข้อ5</th><th>ข้อ6</th><th>ข้อ7</th><th>ข้อ8</th><th>ข้อ9</th><th style="width: 22px;">เพิ่ม</th><th style="width: 30px;">คะแนน</th></tr></thead><tbody><tr style="background: rgb(255, 255, 255);"><td style="text-align: center; font-weight: 700; font-size: 9px;">1</td><td style="font-size: 10px; font-weight: 600; padding-left: 2px; white-space: nowrap;">Patient's Profile</td><td class="nt">-</td><td class="nt">-</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc na">N</td><td class="sc na">N</td><td style="text-align: center; font-size: 9px; font-weight: 600; border: 1px solid rgb(187, 187, 187);"><span style="cursor: pointer; color: rgb(170, 170, 170);">0</span></td><td style="text-align: center; font-weight: 800; font-size: 11px; border: 1px solid rgb(187, 187, 187); color: rgb(30, 41, 59);">7</td></tr><tr style="background: rgb(255, 255, 255);"><td style="text-align: center; font-weight: 700; font-size: 9px;">2</td><td style="font-size: 10px; font-weight: 600; padding-left: 2px; white-space: nowrap;">History (1st visit)</td><td class="nt">-</td><td class="nt">-</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc na">N</td><td class="sc na">N</td><td style="text-align: center; font-size: 9px; font-weight: 600; border: 1px solid rgb(187, 187, 187);"><span style="cursor: pointer; color: rgb(170, 170, 170);">0</span></td><td style="text-align: center; font-weight: 800; font-size: 11px; border: 1px solid rgb(187, 187, 187); color: rgb(30, 41, 59);">7</td></tr><tr style="background: rgb(255, 255, 255);"><td style="text-align: center; font-weight: 700; font-size: 9px;">3</td><td style="font-size: 10px; font-weight: 600; padding-left: 2px; white-space: nowrap;">Physical exam./Diagnosis</td><td class="nt">-</td><td class="nt">-</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc na">N</td><td class="sc na">N</td><td style="text-align: center; font-size: 9px; font-weight: 600; border: 1px solid rgb(187, 187, 187);">0</td><td style="text-align: center; font-weight: 800; font-size: 11px; border: 1px solid rgb(187, 187, 187); color: rgb(30, 41, 59);">7</td></tr><tr style="background: rgb(255, 255, 255);"><td style="text-align: center; font-weight: 700; font-size: 9px;">4</td><td style="font-size: 10px; font-weight: 600; padding-left: 2px; white-space: nowrap;">Treatment/Investigation</td><td class="nt">-</td><td class="nt">-</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc p1">1</td><td class="sc na">N</td><td class="sc na">N</td><td style="text-align: center; font-size: 9px; font-weight: 600; border: 1px solid rgb(187, 187, 187);"><span style="cursor: pointer; color: rgb(170, 170, 170);">0</span></td><td style="text-align: center; font-weight: 800; font-size: 11px; border: 1px solid rgb(187, 187, 187); color: rgb(30, 41, 59);">7</td></tr><tr style="background: rgb(255, 251, 230);"><td style="text-align: center; font-weight: 700; font-size: 9px;">5</td><td style="font-size: 10px; font-weight: 600; padding-left: 7px; white-space: nowrap;">Follow up ครั้งที่ 1<input type="date" lang="th-TH" style="margin-left: 2px; font-size: 9px; padding: 0px 1px; border: 1px solid rgb(204, 204, 204); border-radius: 2px; width: 88px;"></td><td class="nt on">N</td><td class="nt">-</td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td style="text-align: center; font-size: 9px; font-weight: 600; border: 1px solid rgb(187, 187, 187);"></td><td style="text-align: center; font-weight: 800; font-size: 11px; border: 1px solid rgb(187, 187, 187); color: rgb(133, 100, 4);">N</td></tr><tr style="background: rgb(255, 251, 230);"><td style="text-align: center; font-weight: 700; font-size: 9px;"></td><td style="font-size: 10px; font-weight: 600; padding-left: 7px; white-space: nowrap;">Follow up ครั้งที่ 2<input type="date" lang="th-TH" style="margin-left: 2px; font-size: 9px; padding: 0px 1px; border: 1px solid rgb(204, 204, 204); border-radius: 2px; width: 88px;"></td><td class="nt on">N</td><td class="nt">-</td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td style="text-align: center; font-size: 9px; font-weight: 600; border: 1px solid rgb(187, 187, 187);"></td><td style="text-align: center; font-weight: 800; font-size: 11px; border: 1px solid rgb(187, 187, 187); color: rgb(133, 100, 4);">N</td></tr><tr style="background: rgb(255, 251, 230);"><td style="text-align: center; font-weight: 700; font-size: 9px;"></td><td style="font-size: 10px; font-weight: 600; padding-left: 7px; white-space: nowrap;">Follow up ครั้งที่ 3<input type="date" lang="th-TH" style="margin-left: 2px; font-size: 9px; padding: 0px 1px; border: 1px solid rgb(204, 204, 204); border-radius: 2px; width: 88px;"></td><td class="nt on">N</td><td class="nt">-</td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td style="text-align: center; font-size: 9px; font-weight: 600; border: 1px solid rgb(187, 187, 187);"></td><td style="text-align: center; font-weight: 800; font-size: 11px; border: 1px solid rgb(187, 187, 187); color: rgb(133, 100, 4);">N</td></tr><tr style="background: rgb(255, 251, 230);"><td style="text-align: center; font-weight: 700; font-size: 9px;">6</td><td style="font-size: 10px; font-weight: 600; padding-left: 2px; white-space: nowrap;">Operative note</td><td class="nt on">N</td><td class="nt">-</td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td style="text-align: center; font-size: 9px; font-weight: 600; border: 1px solid rgb(187, 187, 187);"></td><td style="text-align: center; font-weight: 800; font-size: 11px; border: 1px solid rgb(187, 187, 187); color: rgb(133, 100, 4);">N</td></tr><tr style="background: rgb(255, 251, 230);"><td style="text-align: center; font-weight: 700; font-size: 9px;">7</td><td style="font-size: 10px; font-weight: 600; padding-left: 2px; white-space: nowrap;">Informed consent</td><td class="nt on">N</td><td class="nt">-</td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td style="text-align: center; font-size: 9px; font-weight: 600; border: 1px solid rgb(187, 187, 187);"></td><td style="text-align: center; font-weight: 800; font-size: 11px; border: 1px solid rgb(187, 187, 187); color: rgb(133, 100, 4);">N</td></tr><tr style="background: rgb(255, 251, 230);"><td style="text-align: center; font-weight: 700; font-size: 9px;">8</td><td style="font-size: 10px; font-weight: 600; padding-left: 2px; white-space: nowrap;">Rehabilitation record *</td><td class="nt on">N</td><td class="nt">-</td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td class="sc dis"></td><td style="text-align: center; font-size: 9px; font-weight: 600; border: 1px solid rgb(187, 187, 187);"></td><td style="text-align: center; font-weight: 800; font-size: 11px; border: 1px solid rgb(187, 187, 187); color: rgb(133, 100, 4);">N</td></tr></tbody></table></div><div class="totbar"><div>Full <b style="font-size: 14px; color: rgb(30, 58, 95);">30</b></div><div>Sum <b style="font-size: 14px; color: rgb(37, 99, 235);">28</b></div><div>% <b style="font-size: 16px; color: rgb(22, 163, 74);">93.33%</b></div></div><div style="font-size: 9px; color: rgb(139, 0, 0); font-weight: 700; padding: 2px 4px; margin-bottom: 3px;">★ คลิกช่องคะแนน → ดูเกณฑ์ + เลือก ผ่าน(1)/ไม่ผ่าน(0)/NA</div><div style="display: flex; gap: 4px; justify-content: center; margin-bottom: 4px;"><button class="btn btn-p">💾 บันทึก</button><button class="btn btn-s">📝 รายต่อไป</button><button class="btn btn-o">📊 รายงาน</button></div><div style="display: flex; gap: 4px; justify-content: center; margin-bottom: 6px;"><button class="btn btn-o" style="background: rgb(21, 101, 192); color: rgb(255, 255, 255); font-size: 10px; padding: 4px 10px;">💾 บันทึกไฟล์พร้อมข้อมูล (ย้ายเครื่อง)</button></div><div class="cd"><div style="font-size: 10px; font-weight: 700; color: rgb(71, 85, 105); margin-bottom: 3px;">📋 รายการที่บันทึก (12 ราย)</div><div style="overflow-x: auto;"><table class="rl"><thead><tr><th>#</th><th>โรงพยาบาล</th><th>HN</th><th>ชื่อ-สกุล</th><th>Dx</th><th>คะแนน</th><th>%</th><th>INT/EXT</th><th>Audit</th><th></th><th></th></tr></thead><tbody><tr style="background: rgb(255, 255, 255);"><td>1</td><td style="font-size: 9px; text-align: left;">รพ.แม่พริก</td><td class="hn">0010936</td><td style="font-size: 9px; text-align: left;">นายห่าน อินทร์จันทร์</td><td style="font-size: 9px; text-align: left;">HT,DLP,Peridontitis</td><td style="font-weight: 700; color: rgb(37, 99, 235);">40/51</td><td style="font-weight: 700; color: rgb(245, 158, 11);">78.43</td><td>Ext</td><td>03/06/2569</td><td><button class="btn btn-o" style="padding: 1px 5px; font-size: 9px;">🖨</button></td><td><button class="del-btn">🗑</button></td></tr><tr style="background: rgb(248, 250, 252);"><td>2</td><td style="font-size: 9px; text-align: left;">รพ.มะเร็ง</td><td class="hn">690000711</td><td style="font-size: 9px; text-align: left;">นายคำอ้าย ธิวงศ์</td><td style="font-size: 9px; text-align: left;">CA prostate</td><td style="font-weight: 700; color: rgb(37, 99, 235);">28/41</td><td style="font-weight: 700; color: rgb(245, 158, 11);">68.29</td><td>Ext</td><td>03/06/2569</td><td><button class="btn btn-o" style="padding: 1px 5px; font-size: 9px;">🖨</button></td><td><button class="del-btn">🗑</button></td></tr><tr style="background: rgb(255, 255, 255);"><td>3</td><td style="font-size: 9px; text-align: left;">รพ.มะเร็ง</td><td class="hn">690000743</td><td style="font-size: 9px; text-align: left;">นายศาศวัต ทายะ</td><td style="font-size: 9px; text-align: left;">CA tongue</td><td style="font-weight: 700; color: rgb(37, 99, 235);">37/44</td><td style="font-weight: 700; color: rgb(22, 163, 74);">84.09</td><td>Ext</td><td>03/06/2569</td><td><button class="btn btn-o" style="padding: 1px 5px; font-size: 9px;">🖨</button></td><td><button class="del-btn">🗑</button></td></tr><tr style="background: rgb(248, 250, 252);"><td>4</td><td style="font-size: 9px; text-align: left;">รพ.มะเร็ง</td><td class="hn">690000710</td><td style="font-size: 9px; text-align: left;">นายณัฐพล เมฆกวาว</td><td style="font-size: 9px; text-align: left;">CA </td><td style="font-weight: 700; color: rgb(37, 99, 235);">24/35</td><td style="font-weight: 700; color: rgb(245, 158, 11);">68.57</td><td>Ext</td><td>03/06/2569</td><td><button class="btn btn-o" style="padding: 1px 5px; font-size: 9px;">🖨</button></td><td><button class="del-btn">🗑</button></td></tr><tr style="background: rgb(255, 255, 255);"><td>5</td><td style="font-size: 9px; text-align: left;">รพ.เกาะคา</td><td class="hn">6001156</td><td style="font-size: 9px; text-align: left;">น.ส.ภัคจีรา ตะมะพุฒ</td><td style="font-size: 9px; text-align: left;">DM,HT</td><td style="font-weight: 700; color: rgb(37, 99, 235);">28/44</td><td style="font-weight: 700; color: rgb(245, 158, 11);">63.64</td><td>Ext</td><td>03/06/2569</td><td><button class="btn btn-o" style="padding: 1px 5px; font-size: 9px;">🖨</button></td><td><button class="del-btn">🗑</button></td></tr><tr style="background: rgb(248, 250, 252);"><td>6</td><td style="font-size: 9px; text-align: left;">รพ.เกาะคา</td><td class="hn">5604013</td><td style="font-size: 9px; text-align: left;">นายจิราวัฒน์ ประมาลย์</td><td style="font-size: 9px; text-align: left;">HT,DLP</td><td style="font-weight: 700; color: rgb(37, 99, 235);">34/46</td><td style="font-weight: 700; color: rgb(245, 158, 11);">73.91</td><td>Ext</td><td>03/06/2569</td><td><button class="btn btn-o" style="padding: 1px 5px; font-size: 9px;">🖨</button></td><td><button class="del-btn">🗑</button></td></tr><tr style="background: rgb(255, 255, 255);"><td>7</td><td style="font-size: 9px; text-align: left;">รพ.เกาะคา</td><td class="hn">6508958</td><td style="font-size: 9px; text-align: left;">นายบุญรวย เหล่าจันตา</td><td style="font-size: 9px; text-align: left;">HT,DLP</td><td style="font-weight: 700; color: rgb(37, 99, 235);">26/43</td><td style="font-weight: 700; color: rgb(245, 158, 11);">60.47</td><td>Ext</td><td>03/06/2569</td><td><button class="btn btn-o" style="padding: 1px 5px; font-size: 9px;">🖨</button></td><td><button class="del-btn">🗑</button></td></tr><tr style="background: rgb(248, 250, 252);"><td>8</td><td style="font-size: 9px; text-align: left;">รพ.แม่พริก</td><td class="hn">0012701</td><td style="font-size: 9px; text-align: left;">นายผ่าน ต๊ะมาเครือ</td><td style="font-size: 9px; text-align: left;">HT,DLP</td><td style="font-weight: 700; color: rgb(37, 99, 235);">37/49</td><td style="font-weight: 700; color: rgb(245, 158, 11);">75.51</td><td>Ext</td><td>03/06/2569</td><td><button class="btn btn-o" style="padding: 1px 5px; font-size: 9px;">🖨</button></td><td><button class="del-btn">🗑</button></td></tr><tr style="background: rgb(255, 255, 255);"><td>9</td><td style="font-size: 9px; text-align: left;">รพ.เถิน</td><td class="hn">0142126</td><td style="font-size: 9px; text-align: left;">ด.ช.ณัฐชานนท์ ขัดสาย </td><td style="font-size: 9px; text-align: left;">common cold</td><td style="font-weight: 700; color: rgb(37, 99, 235);">21/28</td><td style="font-weight: 700; color: rgb(245, 158, 11);">75</td><td>Ext</td><td>03/06/2569</td><td><button class="btn btn-o" style="padding: 1px 5px; font-size: 9px;">🖨</button></td><td><button class="del-btn">🗑</button></td></tr><tr style="background: rgb(248, 250, 252);"><td>10</td><td style="font-size: 9px; text-align: left;">รพ.แม่พริก</td><td class="hn">0005108</td><td style="font-size: 9px; text-align: left;">นางจันทร์แดง ขาดทาน</td><td style="font-size: 9px; text-align: left;">HT,MDD,1st DLP</td><td style="font-weight: 700; color: rgb(37, 99, 235);">40/52</td><td style="font-weight: 700; color: rgb(245, 158, 11);">76.92</td><td>Ext</td><td>03/06/2569</td><td><button class="btn btn-o" style="padding: 1px 5px; font-size: 9px;">🖨</button></td><td><button class="del-btn">🗑</button></td></tr><tr style="background: rgb(255, 255, 255);"><td>11</td><td style="font-size: 9px; text-align: left;">เวชชารักษ์</td><td class="hn">6900085</td><td style="font-size: 9px; text-align: left;">น.ส.นภาพร แก้วเมืองมูล</td><td style="font-size: 9px; text-align: left;">Spastic hemiplegia</td><td style="font-weight: 700; color: rgb(37, 99, 235);">19/27</td><td style="font-weight: 700; color: rgb(245, 158, 11);">70.37</td><td>Ext</td><td>03/06/2569</td><td><button class="btn btn-o" style="padding: 1px 5px; font-size: 9px;">🖨</button></td><td><button class="del-btn">🗑</button></td></tr><tr style="background: rgb(248, 250, 252);"><td>12</td><td style="font-size: 9px; text-align: left;">รพ.เถิน</td><td class="hn">0107523</td><td style="font-size: 9px; text-align: left;">ด.ญ.จิรัชญา เถินบุรินทร์</td><td style="font-size: 9px; text-align: left;">common cold</td><td style="font-weight: 700; color: rgb(37, 99, 235);">20/28</td><td style="font-weight: 700; color: rgb(245, 158, 11);">71.43</td><td>Ext</td><td>03/06/2569</td><td><button class="btn btn-o" style="padding: 1px 5px; font-size: 9px;">🖨</button></td><td><button class="del-btn">🗑</button></td></tr></tbody></table></div></div></div>
+<script>
+const H=[{c:"10672",n:"รพ.ลำปาง"},{c:"11146",n:"รพ.แม่เมาะ"},{c:"11147",n:"รพ.เกาะคา"},{c:"11148",n:"รพ.เสริมงาม"},{c:"11149",n:"รพ.งาว"},{c:"11150",n:"รพ.แจ้ห่ม"},{c:"11151",n:"รพ.วังเหนือ"},{c:"11152",n:"รพ.เถิน"},{c:"11153",n:"รพ.แม่พริก"},{c:"11154",n:"รพ.แม่ทะ"},{c:"11155",n:"รพ.สบปราบ"},{c:"11156",n:"รพ.ห้างฉัตร"},{c:"11157",n:"รพ.เมืองปาน"},{c:"40744",n:"รพ.ค่ายสุรศักดิ์มนตรี"},{c:"24711",n:"รพ.เขลางค์นคร-ราม"},{c:"11547",n:"รพ.เวชชารักษ์ ลำปาง"},{c:"10680",n:"รพ.มะเร็งลำปาง"},{c:"",n:"-- อื่นๆ --"}];
+function hN(c){const x=H.find(h=>h.c===c);return x?x.n:c;}
+const W=["MRA","EYE","ORTHO","MED","ENT","SKIN","CHN","SURG","PT","DENT","ER","ARI","ENOC"];
+const CL=["#c0392b","#e67e22","#27ae60","#2980b9","#8e44ad","#16a085","#d35400","#7f8c8d","#2c3e50","#e74c3c"];
+const SH=["Profile","Hist","Phys","Teat","Fol1","Fol2","Fol3","Oper","Inf","Reh"];
+const CNA={"4-1":1,"4-3":1,"4-5":1,"5-5":1,"5-6":1,"5b-5":1,"5b-6":1,"5c-5":1,"5c-6":1,"3-5":1,"2-6":1};
+function toBE(iso){if(!iso)return"";const p=iso.split("-");return p[2]+"/"+p[1]+"/"+(+p[0]+543);}
+function toISO(d,m,y){return y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");}
+
+const R=[
+{no:1,nm:"Patient's Profile",ac:7,dNA:false,hB:false,hD:true,dN:"หัก 1 คะแนน กรณีแก้ไขข้อมูลโดยไม่ลงลายมือชื่อกำกับ",s:[{c:1,l:"ข้อมูลผู้ป่วย",d:"ชื่อ สกุล เพศ HN อายุ/วดปเกิด\n✦ ไม่ทราบวดเกิด→ปี พ.ศ."},{c:2,l:"ที่อยู่+เลขบัตร",d:"ที่อยู่+เลข13หลัก\n✦ ต่างด้าว/ไม่รู้สึกตัว→ระบุ"},{c:3,l:"ญาติ/ผู้ติดต่อ",d:"ชื่อญาติ+ความสัมพันธ์+ที่อยู่/โทร"},{c:4,l:"แพ้ยา",d:"ประวัติแพ้ยา+ระบุชื่อ (ไม่มี→NKDA)"},{c:5,l:"หมู่เลือด",d:"หมู่เลือด/ไม่ทราบ"},{c:6,l:"วันที่+ผู้บันทึก",d:"วดป+ชื่อผู้บันทึก"},{c:7,l:"ชื่อHNทุกแผ่น",d:"ชื่อ สกุล HN ทุกแผ่น"}]},
+{no:2,nm:"History (1st visit)",ac:7,dNA:false,hB:true,bL:"PI ครบ 5W2H",bD:"เพิ่ม1คะแนน PI ครบ 5W2H",s:[{c:1,l:"CC",d:"อาการ/ปัญหาที่มา"},{c:2,l:"PI",d:"อาการแสดง+การรักษาที่ได้มา"},{c:3,l:"U/D+Tx",d:"Underlying+การรักษาปัจจุบัน"},{c:4,l:"Past+FHx",d:"ประวัติอดีต+Family Hx"},{c:5,l:"แพ้ยา",d:"ประวัติแพ้ยา+ชื่อ"},{c:6,l:"ปจด/Vac/Soc",d:"หญิง→ปจด เด็ก→Vaccine อื่น→Social\n✦ ไม่เกี่ยว→NA"},{c:7,l:"สารเสพติด",d:"บุหรี่/สุรา จำนวน ความถี่\n✦ ไม่รู้สึกตัว→NA"}]},
+{no:3,nm:"Physical exam./Diagnosis",ac:7,dNA:false,hB:false,s:[{c:1,l:"วัน/เวลา",d:"วดป+เวลาประเมิน"},{c:2,l:"ดู/เคาะ",d:"ดู/เคาะ สอดคล้องCC"},{c:3,l:"คลำ/ฟัง",d:"คลำ/ฟัง สอดคล้องCC"},{c:4,l:"PR RR T",d:"Pulse RR Temp ทุกราย"},{c:5,l:"BP",d:"BP ทุกราย\n✦ เด็ก<3ปี→NA"},{c:6,l:"Wt(Ht)",d:"น้ำหนัก(+ส่วนสูง)"},{c:7,l:"สรุปDx",d:"Dx สอดคล้อง Hx+PE"}]},
+{no:4,nm:"Treatment/Investigation",ac:7,dNA:false,hB:true,bL:"ยานอกบัญชี",bD:"เพิ่ม1คะแนน สั่งยานอกบัญชีแล้วระบุเหตุผล",s:[{c:1,l:"Lab/Xray",d:"สั่ง+ผล Lab\n✦ ไม่สั่ง→NA"},{c:2,l:"Tx↔Dx",d:"Tx สอดคล้อง Dx"},{c:3,l:"สั่งยา",d:"ชื่อ ความแรง ขนาด จำนวน\n✦ ไม่สั่ง→NA"},{c:4,l:"คำแนะนำ",d:"คำแนะนำโรค/ปฏิบัติตัว/ยา"},{c:5,l:"Consult",d:"ผลConsult\n✦ ไม่มี→NA"},{c:6,l:"แผน/F/U",d:"แผนดูแล/นัดF/U"},{c:7,l:"ลายมือ+ชื่อ",d:"ลายมืออ่านออก+ลงชื่อ"}]},
+{no:5,nm:"Follow up ครั้งที่ 1",ac:7,dNA:true,hB:true,fu:1,bL:"ยานอกบัญชี",bD:"+1",s:[{c:1,l:"Hx F/U",d:"ประวัติ/เหตุผล"},{c:2,l:"Dx",d:"Dx↔Tx"},{c:3,l:"VS/PE",d:"VS+PE"},{c:4,l:"Eval+Tx",d:"ประเมิน+Tx"},{c:5,l:"Lab",d:"Lab(ไม่สั่ง=NA)"},{c:6,l:"แนะนำ",d:"คำแนะนำ(Admit=NA)"},{c:7,l:"ลายมือ",d:"ลายมือ+ชื่อ"}]},
+{no:"5b",nm:"Follow up ครั้งที่ 2",ac:7,dNA:true,hB:true,fu:2,bL:"ยานอกบัญชี",bD:"+1",s:[{c:1,l:"Hx",d:"ประวัติ"},{c:2,l:"Dx",d:"Dx"},{c:3,l:"VS",d:"VS/PE"},{c:4,l:"Eval",d:"Eval+Tx"},{c:5,l:"Lab",d:"Lab"},{c:6,l:"แนะนำ",d:"คำแนะนำ"},{c:7,l:"ลายมือ",d:"ลายมือ"}]},
+{no:"5c",nm:"Follow up ครั้งที่ 3",ac:7,dNA:true,hB:true,fu:3,bL:"ยานอกบัญชี",bD:"+1",s:[{c:1,l:"Hx",d:"ประวัติ"},{c:2,l:"Dx",d:"Dx"},{c:3,l:"VS",d:"VS"},{c:4,l:"Eval",d:"Eval"},{c:5,l:"Lab",d:"Lab"},{c:6,l:"แนะนำ",d:"คำแนะนำ"},{c:7,l:"ลายมือ",d:"ลายมือ"}]},
+{no:6,nm:"Operative note",ac:7,dNA:true,hB:false,s:[{c:1,l:"ชื่อ",d:"ชื่อ-สกุล"},{c:2,l:"Findings",d:"Op findings"},{c:3,l:"Procedures",d:"Op procedures"},{c:4,l:"ยาชา",d:"วิธียาชา"},{c:5,l:"ผล/Dx",d:"ผล+Post-opDx"},{c:6,l:"เวลา",d:"วดป+เวลา"},{c:7,l:"ลายมือ",d:"ลายมือ+ชื่อ"}]},
+{no:7,nm:"Informed consent",ac:7,dNA:true,hB:false,s:[{c:1,l:"ชื่อ",d:"ชื่อ-สกุล"},{c:2,l:"ผู้ยินยอม",d:"ลายมือชื่อ"},{c:3,l:"พยาน",d:"ลายมือพยาน"},{c:4,l:"เหตุผล",d:"เหตุผลผ่าตัด"},{c:5,l:"Comp",d:"ภาวะแทรกซ้อน"},{c:6,l:"ผู้ให้ข้อมูล",d:"ลายมือชื่อ"},{c:7,l:"วัน/เวลา",d:"วดป+เวลา"}]},
+{no:8,nm:"Rehabilitation record *",ac:7,dNA:true,hB:false,s:[{c:1,l:"ข้อมูล",d:"ชื่อ HN Dx"},{c:2,l:"Assess",d:"ประเมิน"},{c:3,l:"Goal",d:"เป้าหมาย"},{c:4,l:"Plan",d:"แผน"},{c:5,l:"Tx",d:"วิธี"},{c:6,l:"ผล",d:"ผล+คำแนะนำ"},{c:7,l:"ลายมือ",d:"ผู้ให้บริการ"}]},
+];
+
+// EMBEDDED DATA (auto-filled when saving with data)
+const _ED=[{"id":1780495777613,"hosp":8,"hcode":"11153","hn":"0010936","hname":"นายห่าน อินทร์จันทร์","pid":"3520900163399","dx":"HT,DLP,Peridontitis","doc":"ไม่มี","at":"external","ct":"chronic","ward":"MRA","vd":"","da":"2026-06-03","fvd":"2026-01-12","lvd":"","af":"2025-12-01","at2":"2026-03-04","hospNm":"รพ.แม่พริก","finding":"no_issue","fNote":"","sc":{"1-1":1,"1-2":0,"1-3":1,"1-4":1,"1-5":1,"1-7":1,"2-1":1,"2-2":1,"2-3":0,"2-4":1,"2-5":1,"2-7":1,"3-1":1,"3-4":1,"3-5":1,"3-6":1,"3-7":1,"2-6":1,"3-2":1,"3-3":1,"4-1":1,"4-2":1,"4-3":1,"4-4":1,"4-5":1,"4-7":1,"4-6":1,"5-1":1,"5-2":1,"5-3":0,"5-4":0,"5-5":"N","5-6":1,"5-7":0,"5b-1":1,"5b-2":1,"5b-3":0,"5b-4":1,"5b-5":"N","5b-6":1,"5b-7":1,"5c-1":1,"5c-2":1,"5c-3":1,"5c-5":"N","5c-6":1,"5c-7":1},"na":{"5":false,"6":true,"7":true,"8":true,"5b":false,"5c":false},"ms":{},"bn":{},"dd":{},"fuD":{"1":"2026-01-09","2":"2026-02-06","3":"2026-03-04"},"sum":40,"full":51,"pct":78.43,"daStr":"03/06/2569"},{"id":1780493579080,"hosp":15,"hcode":"รพ.มะเร็ง","hn":"690000711","hname":"นายคำอ้าย ธิวงศ์","pid":"3521200239351","dx":"CA prostate","doc":"ไม่มี","at":"external","ct":"chronic","ward":"MRA","vd":"","da":"2026-06-03","fvd":"","lvd":"","af":"2026-03-12","at2":"2026-03-26","hospNm":"รพ.มะเร็ง","finding":"no_issue","fNote":"","sc":{"1-1":0,"1-2":1,"1-4":1,"1-5":1,"1-7":1,"2-1":1,"2-2":1,"2-3":1,"2-4":1,"2-5":1,"2-7":1,"3-1":0,"3-2":0,"3-3":0,"3-4":1,"3-5":1,"3-6":1,"3-7":0,"4-1":"N","4-2":1,"4-3":"N","4-4":1,"4-5":"N","4-6":0,"4-7":0,"7-1":1,"7-2":1,"7-3":1,"7-4":1,"7-5":1,"7-6":1,"7-7":1,"5-1":0,"5-2":1,"5-3":0,"5-4":1,"5-5":"N","5-6":1,"5-7":0},"na":{"5":false,"6":true,"7":false,"8":true,"5b":true,"5c":true},"ms":{},"bn":{},"dd":{},"fuD":{"1":"2026-03-26"},"sum":28,"full":41,"pct":68.29,"daStr":"03/06/2569"},{"id":1780491837393,"hosp":15,"hcode":"รพ.มะเร็ง","hn":"690000743","hname":"นายศาศวัต ทายะ","pid":"3521200208439","dx":"CA tongue","doc":"ไม่มี","at":"external","ct":"chronic","ward":"MRA","vd":"","da":"2026-06-03","fvd":"","lvd":"","af":"2026-03-30","at2":"2026-03-31","hospNm":"รพ.มะเร็ง","finding":"no_issue","fNote":"","sc":{"1-1":0,"1-2":1,"1-3":1,"1-4":1,"1-5":1,"1-6":1,"1-7":1,"2-1":0,"2-2":1,"2-3":1,"2-4":1,"2-6":1,"2-7":1,"3-1":0,"3-2":1,"3-3":1,"3-4":1,"2-5":1,"3-5":1,"3-6":1,"3-7":1,"4-1":"N","4-2":1,"4-3":1,"4-4":1,"4-5":1,"4-6":1,"5-1":1,"7-1":1,"7-2":1,"7-3":1,"7-4":1,"7-5":1,"7-6":1,"7-7":0},"na":{"5":false,"6":true,"7":false,"8":true,"5b":true,"5c":true},"ms":{},"bn":{},"dd":{},"fuD":{"1":"2026-03-31"},"sum":37,"full":44,"pct":84.09,"daStr":"03/06/2569"},{"id":1780490217466,"hosp":15,"hcode":"รพ.มะเร็ง","hn":"690000710","hname":"นายณัฐพล เมฆกวาว","pid":"3540100978185","dx":"CA ","doc":"ไม่มี","at":"external","ct":"chronic","ward":"MRA","vd":"","da":"2026-06-03","fvd":"2026-02-27","lvd":"","af":"2025-02-27","at2":"2026-03-09","hospNm":"รพ.มะเร็ง","finding":"no_issue","fNote":"","sc":{"1-1":0,"4-1":"N","1-2":1,"3-2":1,"1-3":1,"3-3":1,"4-5":"N","4-7":0,"5-1":1,"5-2":1,"5-3":0,"5-4":0,"5-5":1,"5-6":1,"5-7":0,"5b-1":1,"5b-2":1,"5b-3":0,"5b-4":0,"5b-5":"N","5b-6":1,"5b-7":0,"1-4":1,"1-5":1,"1-6":1,"1-7":1,"2-1":0,"2-2":1,"2-3":1,"2-5":1,"2-4":1,"2-6":1,"2-7":1,"3-1":0,"3-4":0,"3-5":1,"3-6":1,"3-7":1,"4-2":1,"4-3":"N","4-4":1,"4-6":1},"na":{"5":false,"6":true,"7":true,"8":true,"5b":true,"5c":true},"ms":{"5b":false},"bn":{},"dd":{},"fuD":{"1":"2026-03-09","2":""},"sum":24,"full":35,"pct":68.57,"daStr":"03/06/2569"},{"id":1780488186971,"hosp":2,"hcode":"11147","hn":"6001156","hname":"น.ส.ภัคจีรา ตะมะพุฒ","pid":"1529900070961","dx":"DM,HT","doc":"","at":"external","ct":"chronic","ward":"MRA","vd":"","da":"2026-06-03","fvd":"2026-02-04","lvd":"","af":"2025-02-04","at2":"2026-04-01","hospNm":"รพ.เกาะคา","finding":"no_issue","fNote":"","sc":{"1-1":1,"4-1":0,"1-2":0,"3-2":0,"1-3":0,"3-3":0,"4-5":"N","4-7":0,"5-1":1,"5-2":1,"5-3":0,"5-4":0,"5-5":1,"5-6":1,"5-7":0,"5b-1":1,"5b-2":1,"5b-3":0,"5b-4":0,"5b-5":"N","5b-6":1,"5b-7":0},"na":{"5":false,"6":true,"7":true,"8":true,"5b":false,"5c":true},"ms":{},"bn":{},"dd":{},"fuD":{"1":"2026-03-04","2":"2026-04-01"},"sum":28,"full":44,"pct":63.64,"daStr":"03/06/2569"},{"id":1780484043230,"hosp":2,"hcode":"11147","hn":"5604013","hname":"นายจิราวัฒน์ ประมาลย์","pid":"15201001162328","dx":"HT,DLP","doc":"","at":"external","ct":"chronic","ward":"MRA","vd":"","da":"2026-06-03","fvd":"2026-02-10","lvd":"","af":"2025-02-10","at2":"2026-04-21","hospNm":"รพ.เกาะคา","finding":"no_issue","fNote":"","sc":{"1-2":0,"3-2":0,"1-3":0,"3-3":0,"5-4":0,"5b-4":0,"5b-7":0,"5-7":0},"na":{"5":false,"6":true,"7":true,"8":true,"5b":false,"5c":true},"ms":{},"bn":{},"dd":{},"fuD":{"1":"2026-03-17","2":"2026-04-21"},"sum":34,"full":46,"pct":73.91,"daStr":"03/06/2569"},{"id":1780483708544,"hosp":2,"hcode":"11147","hn":"6508958","hname":"นายบุญรวย เหล่าจันตา","pid":"3521200199464","dx":"HT,DLP","doc":"ไม่มี","at":"external","ct":"chronic","ward":"MRA","vd":"","da":"2026-06-03","fvd":"","lvd":"","af":"2025-12-17","at2":"2026-04-20","hospNm":"รพ.เกาะคา","finding":"no_issue","fNote":"","sc":{"1-1":1,"1-2":0,"3-2":0,"1-3":0,"3-3":0,"5-3":0,"5b-3":0,"2-4":0,"4-4":0,"4-5":"N","5-5":"N","5b-5":"N","5b-6":0,"5-6":0,"2-7":0,"4-7":0,"5-7":0},"na":{"5":false,"6":true,"7":true,"8":true,"5b":false,"5c":true},"ms":{"5c":false},"bn":{},"dd":{},"fuD":{"1":"2025-02-18","2":"2026-04-20","3":""},"sum":26,"full":43,"pct":60.47,"daStr":"03/06/2569"},{"id":1780482777706,"hosp":8,"hcode":"11153","hn":"0012701","hname":"นายผ่าน ต๊ะมาเครือ","pid":"3520900150157","dx":"HT,DLP","doc":"ไม่มี","at":"external","ct":"chronic","ward":"MRA","vd":"","da":"2026-06-03","fvd":"2025-06-09","lvd":"","af":"2025-06-09","at2":"2026-03-04","hospNm":"รพ.แม่พริก","finding":"no_issue","fNote":"","sc":{"3-2":0,"3-3":0,"4-3":1,"5-3":0,"5-7":0,"1-1":1,"1-2":0,"1-3":0,"1-4":1,"1-5":1,"1-6":1,"1-7":1,"2-1":1,"2-2":1,"2-3":1,"2-4":1,"2-5":1,"2-6":"N","2-7":1,"3-1":0,"3-4":1,"3-5":1,"3-6":1,"3-7":1,"4-1":"N","4-2":1,"4-4":1,"5-6":1,"4-5":"N","4-6":1,"4-7":1,"5-1":1,"5-2":1,"5-4":1,"5-5":"N","5b-1":1,"5b-2":1,"5b-3":1,"5b-4":1,"5b-5":"N","5b-6":1,"5b-7":1,"5c-1":1,"5c-2":1,"5c-3":1,"5c-4":1,"5c-5":1,"5c-6":1,"5c-7":1},"na":{"5":false,"6":true,"7":true,"8":true,"5b":false,"5c":false},"ms":{},"bn":{},"dd":{},"fuD":{"1":"2025-08-18","2":"2025-12-03","3":"2026-03-04"},"sum":37,"full":49,"pct":75.51,"daStr":"03/06/2569"},{"id":1780480807747,"hosp":7,"hcode":"11152","hn":"0142126","hname":"ด.ช.ณัฐชานนท์ ขัดสาย ","pid":"1528900068621","dx":"common cold","doc":"ไม่มี","at":"external","ct":"general","ward":"MRA","vd":"2026-03-02","da":"2026-06-03","fvd":"","lvd":"","af":"","at2":"","hospNm":"รพ.เถิน","finding":"no_issue","fNote":"","sc":{"1-1":1,"1-2":0,"1-3":0,"1-5":1,"1-6":1,"1-7":1,"2-1":1,"2-2":1,"2-3":1,"2-4":0,"2-5":1,"2-6":1,"2-7":1,"3-1":1,"3-2":1,"3-3":1,"3-4":1,"3-5":1,"3-6":1,"3-7":1,"4-1":"N","4-2":1,"4-3":1,"4-4":0,"4-6":1,"4-7":0,"5-1":1,"5-2":1,"5-3":0,"5-4":1,"5-5":1,"5-6":1,"5-7":0,"5b-1":1,"5b-2":1,"5b-3":0,"5b-4":1,"5b-5":1,"5b-6":1,"5b-7":0,"1-4":1,"4-5":"N"},"na":{"5":true,"6":true,"7":true,"8":true,"5b":true,"5c":true},"ms":{"5":false,"5b":false},"bn":{},"dd":{},"fuD":{"1":"2026-03-17","2":"2026-04-21"},"sum":21,"full":28,"pct":75,"daStr":"03/06/2569"},{"id":1780480628595,"hosp":8,"hcode":"11153","hn":"0005108","hname":"นางจันทร์แดง ขาดทาน","pid":"3520900101571","dx":"HT,MDD,1st DLP","doc":"ไม่มี","at":"external","ct":"chronic","ward":"MRA","vd":"","da":"2026-06-03","fvd":"2025-07-23","lvd":"","af":"2025-07-23","at2":"2026-03-04","hospNm":"รพ.แม่พริก","finding":"no_issue","fNote":"","sc":{"1-1":1,"1-2":0,"1-3":0,"1-4":1,"1-5":1,"1-6":1,"1-7":1,"2-1":1,"2-2":1,"2-3":1,"2-4":1,"2-5":1,"2-6":1,"2-7":1,"3-1":1,"3-2":0,"3-3":0,"3-4":1,"3-5":1,"3-6":1,"3-7":1,"4-1":1,"4-2":1,"4-3":1,"4-5":"N","4-6":1,"4-7":1,"5-1":1,"5-2":1,"5-3":0,"5-4":1,"5-5":"N","5-6":1,"5-7":1,"5b-1":1,"5b-2":1,"5b-3":1,"5b-4":1,"5b-6":1,"5b-5":1,"5b-7":0,"5c-1":1,"5c-2":1,"5c-3":1,"5c-4":1,"5c-5":1,"5c-6":1,"5c-7":0},"na":{"5":false,"6":true,"7":true,"8":true,"5b":false,"5c":false},"ms":{"5":false},"bn":{},"dd":{},"fuD":{"1":"2025-10-01","2":"2025-12-03","3":"2026-03-04"},"sum":40,"full":52,"pct":76.92,"daStr":"03/06/2569"},{"id":1780478734579,"hosp":15,"hcode":"เวชชารักษ์","hn":"6900085","hname":"น.ส.นภาพร แก้วเมืองมูล","pid":"3520100530885","dx":"Spastic hemiplegia","doc":"ไม่มี","at":"external","ct":"chronic","ward":"MRA","vd":"2026-02-09","da":"2026-06-03","fvd":"","lvd":"","af":"","at2":"","hospNm":"เวชชารักษ์","finding":"no_issue","fNote":"","sc":{"1-1":0,"1-2":1,"1-3":1,"1-4":0,"1-5":1,"1-6":1,"1-7":1,"2-1":1,"2-2":1,"2-3":1,"2-4":1,"2-5":0,"2-6":"N","2-7":0,"3-1":1,"3-2":1,"3-3":1,"3-4":1,"3-6":1,"3-7":1,"4-1":1,"4-2":1,"4-3":"N","4-4":0,"4-5":"N","4-6":1,"4-7":0},"na":{"5":true,"6":true,"7":true,"8":true,"5b":true,"5c":true},"ms":{},"bn":{},"dd":{},"fuD":{},"sum":19,"full":27,"pct":70.37,"daStr":"03/06/2569"},{"id":1780477134393,"hosp":7,"hcode":"11152","hn":"0107523","hname":"ด.ญ.จิรัชญา เถินบุรินทร์","pid":"1529500037100","dx":"common cold","doc":"ไม่มี","at":"external","ct":"general","ward":"MRA","vd":"2026-03-02","da":"2026-06-03","fvd":"","lvd":"","af":"","at2":"","hospNm":"รพ.เถิน","finding":"no_issue","fNote":"","sc":{"1-1":1,"1-2":0,"1-3":0,"1-4":1,"1-5":1,"1-6":1,"1-7":1,"2-1":1,"2-2":1,"2-3":1,"2-4":0,"2-5":1,"2-6":1,"2-7":1,"3-1":1,"3-2":1,"3-3":1,"3-4":1,"3-5":1,"3-6":1,"3-7":1,"4-1":"N","4-2":1,"4-3":1,"4-4":0,"4-5":"N","4-6":0,"4-7":0},"na":{"5":true,"6":true,"7":true,"8":true,"5b":true,"5c":true},"ms":{},"bn":{},"dd":{},"fuD":{},"sum":20,"full":28,"pct":71.43,"daStr":"03/06/2569"}];
+// STATE
+function loadR(){let r=JSON.parse(localStorage.getItem("mra_v5")||"[]");if(_ED.length){const ids=new Set(r.map(x=>x.id));_ED.forEach(x=>{if(!ids.has(x.id)){r.push(x);ids.add(x.id);}});localStorage.setItem("mra_v5",JSON.stringify(r));}if(!r.length){["mra_v4","mra_v3","mra_v2","mra_records_v1"].forEach(k=>{const o=JSON.parse(localStorage.getItem(k)||"[]");if(o.length)r=r.concat(o);});if(r.length)localStorage.setItem("mra_v5",JSON.stringify(r));}return r;}
+let S={tab:"form",records:loadR(),
+  i:{hosp:0,hcode:H[0].c,hn:"",hname:"",pid:"",dx:"",doc:"",at:"internal",ct:"general",ward:"MRA",vd:"",da:new Date().toISOString().slice(0,10),fvd:"",lvd:"",af:"",at2:""},
+  finding:"no_issue",fNote:"",sc:{},na:{},ms:{},bn:{},dd:{},fuD:{},pop:null,editId:null,msg:"",
+  rptFrom:"",rptTo:""};
+R.forEach(r=>{if(r.dNA)S.na[r.no]=true;});
+function sv(){localStorage.setItem("mra_v5",JSON.stringify(S.records));}
+function gV(n,c){if(S.na[n]||S.ms[n])return undefined;const k=n+"-"+c;return S.sc[k]==="N"?"N":(S.sc[k]??1);}
+function cR(row,sc,na,ms,bn,dd){const _na=na||S.na,_ms=ms||S.ms;if(_na[row.no])return{s:0,f:0,na:1};if(_ms[row.no])return{s:0,f:0,ms:1};const _s=sc||S.sc,_b=bn||S.bn,_d=dd||S.dd;let s=0,f=0;for(let c=1;c<=row.ac;c++){const v=_s[row.no+"-"+c];if(v==="N")continue;s+=(v??1);f++;}if(row.hB)f++;return{s:s+(_b[row.no]||0)-(_d[row.no]||0),f};}
+function cT(sc,na,ms,bn,dd){let s=0,f=0;R.forEach(r=>{const x=cR(r,sc,na,ms,bn,dd);if(!x.na&&!x.ms){s+=x.s;f+=x.f;}});return{s,f,p:f?Math.round(s/f*10000)/100:0};}
+function rst(){S.sc={};S.bn={};S.dd={};S.na={};S.ms={};S.fuD={};S.finding="no_issue";S.fNote="";S.editId=null;S.i={...S.i,hn:"",hname:"",pid:"",dx:"",ct:"general",vd:"",da:new Date().toISOString().slice(0,10),fvd:"",lvd:""};R.forEach(r=>{if(r.dNA)S.na[r.no]=true;});}
+
+function h(t,a,...ch){const e=document.createElement(t);if(a)Object.entries(a).forEach(([k,v])=>{if(k==="style"&&typeof v==="object")Object.assign(e.style,v);else if(k.startsWith("on"))e.addEventListener(k.slice(2).toLowerCase(),v);else if(k==="className")e.className=v;else if(k==="value"&&(t==="input"||t==="select"||t==="textarea"))e.value=v;else if(k==="checked")e.checked=v;else if(k==="disabled")e.disabled=v;else e.setAttribute(k,v);});ch.flat(9).forEach(c=>{if(c!=null&&c!==false)e.appendChild(typeof c==="string"||typeof c==="number"?document.createTextNode(String(c)):c);});return e;}
+
+function dI(val,onChange,lbl){
+  const w=h("span",{className:"di"});
+  if(lbl)w.appendChild(h("label",null,lbl));
+  w.appendChild(h("input",{type:"date",value:val||"",lang:"th-TH",onChange:e=>{onChange(e.target.value);ren();}}));
+  if(val)w.appendChild(h("span",{className:"be"},"("+toBE(val)+")"));
+  return w;
+}
+
+function ren(){
+  const app=document.getElementById("app");app.innerHTML="";const tot=cT();
+  app.appendChild(h("div",{className:"tabs"},
+    h("button",{className:"tab"+(S.tab==="form"?" on":""),onClick:()=>{S.tab="form";ren();}},"📝 บันทึก"),
+    h("button",{className:"tab"+(S.tab==="report"?" on":""),onClick:()=>{S.tab="report";ren();}},"📊 รายงาน ("+S.records.length+")"),
+  ));
+  if(S.msg){app.appendChild(h("div",{className:"msg"+(S.msg[0]==="⚠"?" w":"")},S.msg));setTimeout(()=>{S.msg="";ren();},3000);}
+  if(S.tab==="form")rF(app,tot);else rR(app);
+  if(S.pop)rP(app);
+}
+
+function rF(app,tot){
+  if(S.editId)app.appendChild(h("div",{className:"msg w"},"✏️ แก้ไข HN: "+S.i.hn+" ",h("button",{className:"btn btn-o",style:{padding:"1px 6px",fontSize:"9px"},onClick:()=>{rst();ren();}},"ยกเลิก")));
+  const hSel=h("select",{onChange:e=>{S.i.hosp=+e.target.value;S.i.hcode=H[+e.target.value].c;ren();}});
+  H.forEach((hp,i)=>{const o=h("option",{value:String(i)},hp.c?(hp.c+" "+hp.n):hp.n);if(S.i.hosp===i)o.selected=true;hSel.appendChild(o);});
+
+  app.appendChild(h("div",{className:"form-hdr"},
+    h("div",{className:"tb"},h("small",null,"แบบตรวจประเมินคุณภาพการบันทึกเวชระเบียนผู้ป่วยนอก/ฉุกเฉิน"),h("h2",null,"Medical Record Audit Form (OPD/ER)")),
+    h("div",{className:"r"},h("label",null,"Hcode"),hSel,h("input",{type:"text",value:S.i.hcode,style:{width:"48px"},onChange:e=>{S.i.hcode=e.target.value;}}),h("label",null,"Hname"),h("input",{type:"text",value:S.i.hname,style:{width:"130px"},onChange:e=>{S.i.hname=e.target.value;},placeholder:"ชื่อ-สกุล"}),h("label",null,"HN"),h("input",{type:"text",value:S.i.hn,style:{width:"75px",fontWeight:"700"},onChange:e=>{S.i.hn=e.target.value;},placeholder:"HN"}),h("label",null,"PID"),h("input",{type:"text",value:S.i.pid,style:{width:"105px"},onChange:e=>{S.i.pid=e.target.value;},placeholder:"13 หลัก"})),
+    h("div",{className:"r"},h("span",{className:"rg"},h("label",null,h("input",{type:"radio",name:"ct",checked:S.i.ct==="general",onChange:()=>{S.i.ct="general";ren();}}),"General case"),h("label",null,h("input",{type:"radio",name:"ct",checked:S.i.ct==="chronic",onChange:()=>{S.i.ct="chronic";ren();}}),"Chronic case"),h("label",null,h("input",{type:"radio",name:"ct",checked:S.i.ct==="psychiatric",onChange:()=>{S.i.ct="psychiatric";ren();}}),"Psychiatric")),h("label",null,"Diagnosis"),h("input",{type:"text",value:S.i.dx,style:{width:"140px"},onChange:e=>{S.i.dx=e.target.value;}}),h("div",{className:"sep"}),h("span",{className:"rg"},h("label",null,h("input",{type:"radio",name:"at",checked:S.i.at==="internal",onChange:()=>{S.i.at="internal";ren();}}),"Internal"),h("label",null,h("input",{type:"radio",name:"at",checked:S.i.at==="external",onChange:()=>{S.i.at="external";ren();}}),"External"))),
+    h("div",{className:"r"},dI(S.i.vd,v=>{S.i.vd=v;},"Visit date"),dI(S.i.da,v=>{S.i.da=v;},"Date Audit"),h("div",{className:"sep"}),h("label",null,"ช่วงเวลาที่ตรวจสอบ"),dI(S.i.af,v=>{S.i.af=v;}),h("label",null,"ถึง"),dI(S.i.at2,v=>{S.i.at2=v;})),
+    h("div",{className:"r"},dI(S.i.fvd,v=>{S.i.fvd=v;},"1st Visit Date"),dI(S.i.lvd,v=>{S.i.lvd=v;},"Last Visit Date"),h("div",{className:"sep"}),h("label",null,"Ward"),h("select",{value:S.i.ward,onChange:e=>{S.i.ward=e.target.value;}},...W.map(w=>h("option",null,w))),h("label",null,"Sub"),h("select",null,h("option",null,"SUB")),h("label",null,"Ins"),h("select",null,h("option",null,"INS"),h("option",null,"UC"),h("option",null,"SSS"),h("option",null,"CSMBS")),h("div",{className:"sep"}),h("label",null,"ว.แพทย์"),h("input",{type:"text",value:S.i.doc,style:{width:"50px"},onChange:e=>{S.i.doc=e.target.value;}})),
+  ));
+  // Finding
+  const fD=h("div",{className:"cd",style:{padding:"3px 6px"}});
+  [{v:"none",t:"Documentation inadequate for meaningful review (ข้อมูลไม่เพียงพอ)"},{v:"no_issue",t:"No significant medical recode issue identified (ไม่มีปัญหาสำคัญ)"},{v:"issue",t:"Certain issue in question specify (มีปัญหา ระบุ)"}].forEach(f=>{const r=h("div",{style:{display:"flex",gap:"3px",alignItems:"center",marginBottom:"1px",fontSize:"10.5px",flexWrap:"wrap"}},h("input",{type:"radio",name:"fd",checked:S.finding===f.v,style:{margin:"0"},onChange:()=>{S.finding=f.v;ren();}}),h("span",null,f.t));if(f.v==="issue"&&S.finding==="issue")r.appendChild(h("input",{type:"text",value:S.fNote,placeholder:"ระบุ...",style:{flex:"1",minWidth:"80px",padding:"1px 3px",border:"1px solid #bbb",borderRadius:"2px",fontSize:"10px"},onChange:e=>{S.fNote=e.target.value;}}));fD.appendChild(r);});
+  app.appendChild(fD);
+  // TABLE
+  const tw=h("div",{style:{overflowX:"auto",marginBottom:"3px"}});const tbl=h("table",{className:"mt"});
+  tbl.appendChild(h("thead",null,h("tr",null,h("th",{style:{width:"20px"}},"No"),h("th",{style:{minWidth:"100px"}},"Contents"),h("th",{style:{width:"24px"}},"NA"),h("th",{style:{width:"24px"}},"Miss"),...[1,2,3,4,5,6,7,8,9].map(c=>h("th",null,"ข้อ"+c)),h("th",{style:{width:"22px"}},"เพิ่ม"),h("th",{style:{width:"30px"}},"คะแนน"))));
+  const tb=h("tbody");
+  R.forEach(row=>{const rna=S.na[row.no],rms=S.ms[row.no],dis=rna||rms,res=cR(row);const tr=h("tr",{style:{background:rna?"#fffbe6":rms?"#fff0f0":"#fff"}});
+    tr.appendChild(h("td",{style:{textAlign:"center",fontWeight:"700",fontSize:"9px"}},typeof row.no==="number"?String(row.no):""));
+    const nm=h("td",{style:{fontSize:"10px",fontWeight:"600",paddingLeft:row.fu?"7px":"2px",whiteSpace:"nowrap"}},row.nm);
+    if(row.fu)nm.appendChild(h("input",{type:"date",lang:"th-TH",style:{marginLeft:"2px",fontSize:"9px",padding:"0 1px",border:"1px solid #ccc",borderRadius:"2px",width:"88px"},value:S.fuD[row.fu]||"",onChange:e=>{S.fuD[row.fu]=e.target.value;}}));
+    tr.appendChild(nm);
+    tr.appendChild(h("td",{className:"nt"+(rna?" on":""),onClick:()=>{S.na[row.no]=!S.na[row.no];if(S.na[row.no])S.ms[row.no]=false;ren();}},rna?"N":"-"));
+    tr.appendChild(h("td",{className:"nt"+(rms?" ms":""),onClick:()=>{S.ms[row.no]=!S.ms[row.no];if(S.ms[row.no])S.na[row.no]=false;ren();}},rms?"M":"-"));
+    for(let c=1;c<=9;c++){if(dis){tr.appendChild(h("td",{className:"sc dis"}));continue;}if(c>row.ac){tr.appendChild(h("td",{className:"sc na"},"N"));continue;}const v=gV(row.no,c);tr.appendChild(h("td",{className:"sc"+(v==="N"?" pn":v===1?" p1":v===0?" p0":""),onClick:e=>{const r=e.currentTarget.getBoundingClientRect();S.pop={rn:row.no,c,y:r.bottom+3,x:r.left+r.width/2};ren();}},v==="N"?"N":String(v??1)));}
+    const bT=h("td",{style:{textAlign:"center",fontSize:"9px",fontWeight:"600",border:"1px solid #bbb"}});
+    if(row.hB&&!dis)bT.appendChild(h("span",{style:{cursor:"pointer",color:S.bn[row.no]?"#16a34a":"#aaa"},onClick:()=>{S.bn[row.no]=S.bn[row.no]?0:1;ren();}},String(S.bn[row.no]||0)));
+    else if(row.hD&&!dis)bT.appendChild(h("span",{style:{cursor:"pointer",color:S.dd[row.no]?"#dc2626":"#aaa"},onClick:()=>{S.dd[row.no]=S.dd[row.no]?0:1;ren();}},S.dd[row.no]?"-1":"0"));
+    else if(!dis)bT.textContent="0";tr.appendChild(bT);
+    tr.appendChild(h("td",{style:{textAlign:"center",fontWeight:"800",fontSize:"11px",border:"1px solid #bbb",color:res.na?"#856404":res.ms?"#dc2626":"#1e293b"}},res.na?"N":res.ms?"M":String(res.s)));tb.appendChild(tr);});
+  tbl.appendChild(tb);tw.appendChild(tbl);app.appendChild(tw);
+  // TOTALS
+  app.appendChild(h("div",{className:"totbar"},h("div",null,"Full ",h("b",{style:{fontSize:"14px",color:"#1e3a5f"}},String(tot.f))),h("div",null,"Sum ",h("b",{style:{fontSize:"14px",color:"#2563eb"}},String(tot.s))),h("div",null,"% ",h("b",{style:{fontSize:"16px",color:tot.p>=80?"#16a34a":tot.p>=60?"#f59e0b":"#dc2626"}},tot.p+"%"))));
+  app.appendChild(h("div",{style:{fontSize:"9px",color:"#8b0000",fontWeight:"700",padding:"2px 4px",marginBottom:"3px"}},"★ คลิกช่องคะแนน → ดูเกณฑ์ + เลือก ผ่าน(1)/ไม่ผ่าน(0)/NA"));
+  // BUTTONS
+  app.appendChild(h("div",{style:{display:"flex",gap:"4px",justifyContent:"center",marginBottom:"4px"}},
+    h("button",{className:"btn btn-p",onClick:()=>{
+      if(!S.i.hn){S.msg="⚠️ กรุณาใส่ HN";ren();return;}const t=cT();
+      const rec={id:S.editId||Date.now(),...JSON.parse(JSON.stringify(S.i)),hospNm:hN(S.i.hcode),finding:S.finding,fNote:S.fNote,sc:{...S.sc},na:{...S.na},ms:{...S.ms},bn:{...S.bn},dd:{...S.dd},fuD:{...S.fuD},sum:t.s,full:t.f,pct:t.p,daStr:toBE(S.i.da)};
+      if(S.editId){S.records=S.records.map(r=>r.id===S.editId?rec:r);S.editId=null;}else S.records.unshift(rec);
+      sv();S.msg="✅ HN:"+S.i.hn+" — "+t.s+"/"+t.f+" ("+t.p+"%)";ren();
+    }},"💾 บันทึก"),
+    h("button",{className:"btn btn-s",onClick:()=>{rst();ren();}},"📝 รายต่อไป"),
+    h("button",{className:"btn btn-o",onClick:()=>{S.tab="report";ren();}},"📊 รายงาน"),
+  ));
+  // Save with data button
+  app.appendChild(h("div",{style:{display:"flex",gap:"4px",justifyContent:"center",marginBottom:"6px"}},
+    h("button",{className:"btn btn-o",style:{background:"#1565c0",color:"#fff",fontSize:"10px",padding:"4px 10px"},onClick:saveWithData},"💾 บันทึกไฟล์พร้อมข้อมูล (ย้ายเครื่อง)"),
+  ));
+  // RECORDS LIST
+  if(S.records.length){
+    const cd=h("div",{className:"cd"},h("div",{style:{fontSize:"10px",fontWeight:"700",color:"#475569",marginBottom:"3px"}},"📋 รายการที่บันทึก ("+S.records.length+" ราย)"));
+    const tw2=h("div",{style:{overflowX:"auto"}});const t2=h("table",{className:"rl"});
+    t2.appendChild(h("thead",null,h("tr",null,...["#","โรงพยาบาล","HN","ชื่อ-สกุล","Dx","คะแนน","%","INT/EXT","Audit","",""].map(x=>h("th",null,x)))));
+    const tb2=h("tbody");
+    S.records.forEach((r,i)=>{tb2.appendChild(h("tr",{style:{background:i%2?"#f8fafc":"#fff"}},
+      h("td",null,String(i+1)),h("td",{style:{fontSize:"9px",textAlign:"left"}},r.hospNm||hN(r.hcode)),
+      h("td",{className:"hn",onClick:()=>{S.editId=r.id;const keys=["hosp","hcode","hn","hname","pid","dx","doc","at","ct","ward","vd","da","fvd","lvd","af","at2"];S.i={};keys.forEach(k=>S.i[k]=r[k]||"");S.i.hosp=H.findIndex(hp=>hp.c===r.hcode);if(S.i.hosp<0)S.i.hosp=H.length-1;S.finding=r.finding;S.fNote=r.fNote||"";S.sc={...r.sc};S.na={...r.na};S.ms={...r.ms};S.bn={...r.bn};S.dd={...r.dd};S.fuD=r.fuD?{...r.fuD}:{};window.scrollTo({top:0,behavior:"smooth"});ren();}},r.hn),
+      h("td",{style:{fontSize:"9px",textAlign:"left"}},r.hname||"-"),h("td",{style:{fontSize:"9px",textAlign:"left"}},r.dx||"-"),
+      h("td",{style:{fontWeight:"700",color:"#2563eb"}},r.sum+"/"+r.full),
+      h("td",{style:{fontWeight:"700",color:r.pct>=80?"#16a34a":r.pct>=60?"#f59e0b":"#dc2626"}},String(r.pct)),
+      h("td",null,r.at==="internal"?"Int":"Ext"),h("td",null,r.daStr||toBE(r.da)||"-"),
+      h("td",null,h("button",{className:"btn btn-o",style:{padding:"1px 5px",fontSize:"9px"},onClick:()=>printCase(r)},"🖨")),
+      h("td",null,h("button",{className:"del-btn",onClick:()=>{S.records=S.records.filter(x=>x.id!==r.id);sv();ren();}},"🗑")),
+    ));});
+    t2.appendChild(tb2);tw2.appendChild(t2);cd.appendChild(tw2);app.appendChild(cd);
+  }
+}
+
+// ===== PRINT CASE as สปสช FORM (100% match) =====
+function printCase(rec){
+  const t=cT(rec.sc,rec.na,rec.ms,rec.bn,rec.dd);
+  let rows="";
+  R.forEach(row=>{
+    const res=cR(row,rec.sc,rec.na,rec.ms,rec.bn,rec.dd);
+    let cells="";
+    const rna=rec.na[row.no],rms=rec.ms[row.no],dis=rna||rms;
+    cells+='<td style="text-align:center;font-weight:700;border:1px solid #999;padding:2px 3px">'+(typeof row.no==="number"?row.no:"")+'</td>';
+    cells+='<td style="text-align:left;font-weight:600;padding-left:'+(row.fu?'10px':'4px')+';border:1px solid #999;padding:2px 4px;white-space:nowrap">'+row.nm+(row.fu&&rec.fuD[row.fu]?' '+toBE(rec.fuD[row.fu]):'')+'</td>';
+    cells+='<td style="text-align:center;border:1px solid #999;padding:2px">'+(rna?'N':'-')+'</td>';
+    cells+='<td style="text-align:center;border:1px solid #999;padding:2px">'+(rms?'M':'-')+'</td>';
+    for(let c=1;c<=7;c++){
+      if(dis){cells+='<td style="text-align:center;border:1px solid #999;padding:2px;background:#f5f5f5">-</td>';continue;}
+      const v=rec.sc[row.no+"-"+c];const val=v==="N"?"N":String(v??1);
+      cells+='<td style="text-align:center;font-weight:700;border:1px solid #999;padding:2px">'+val+'</td>';
+    }
+    cells+='<td style="text-align:center;border:1px solid #999;padding:2px">'+(!dis&&row.hB?(rec.bn[row.no]||0):(!dis&&row.hD&&rec.dd[row.no]?"-1":"0"))+'</td>';
+    cells+='<td style="text-align:center;font-weight:800;border:1px solid #999;padding:2px">'+(res.na?"N":res.ms?"M":res.s)+'</td>';
+    cells+='<td style="border:1px solid #999;padding:2px"></td>';
+    rows+='<tr>'+cells+'</tr>';
+  });
+
+  const w=window.open("","_blank");
+  w.document.write('<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>MRA-OPD '+rec.hn+'</title>');
+  w.document.write('<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">');
+  w.document.write('<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Sarabun",sans-serif;font-size:11px;padding:8mm 10mm}');
+  w.document.write('@page{size:landscape;margin:6mm 8mm}');
+  w.document.write('@media print{body{padding:0}}');
+  w.document.write('table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:2px 3px;font-size:10px}');
+  w.document.write('</style></head><body>');
+
+  // === HEADER ===
+  w.document.write('<div style="text-align:right;font-size:9px;color:#666;margin-bottom:2px">'+new Date().toLocaleDateString("th-TH")+' '+new Date().toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"})+'</div>');
+
+  // === สปสช LOGO + TITLE ===
+  w.document.write('<div style="text-align:center;margin-bottom:6px">');
+  w.document.write('<div style="font-size:8px;color:#888;margin-bottom:1px">⊕ สปสช.</div>');
+  w.document.write('<div style="font-size:10px;margin-bottom:1px">แบบตรวจประเมินคุณภาพการบันทึกเวชระเบียนผู้ป่วยนอก/ฉุกเฉิน &nbsp; <b>Medical Record Audit Form (OPD/ER)</b></div>');
+  w.document.write('</div>');
+
+  // === PATIENT INFO ===
+  w.document.write('<div style="font-size:10.5px;margin-bottom:2px">');
+  w.document.write('Hcode <b>'+rec.hcode+'</b> <span style="margin-right:4px">'+(rec.hospNm||"")+'</span>');
+  w.document.write('Hname <b>'+(rec.hname||"..........")+'</b> &nbsp;');
+  w.document.write('HN <b>'+rec.hn+'</b> &nbsp;');
+  w.document.write('PID <b>'+(rec.pid||"..........")+'</b>');
+  w.document.write('</div>');
+
+  w.document.write('<div style="font-size:10.5px;margin-bottom:2px">');
+  w.document.write('<span style="margin-right:8px">'+(rec.ct==="general"?'☑':'☐')+' General case</span>');
+  w.document.write('<span style="margin-right:8px">'+(rec.ct==="chronic"?'☑':'☐')+' Chronic case</span>');
+  w.document.write('ช่วงเวลาที่ตรวจสอบ <b>'+toBE(rec.af)+'</b> ถึง <b>'+toBE(rec.at2)+'</b> &nbsp;');
+  w.document.write('ถึง ......');
+  w.document.write('</div>');
+
+  w.document.write('<div style="font-size:10.5px;margin-bottom:2px">');
+  w.document.write('Visit Date <b>'+toBE(rec.vd)+'</b> &nbsp;');
+  w.document.write('Diagnosis <b>'+(rec.dx||"..........")+'</b> &nbsp;');
+  w.document.write('</div>');
+
+  w.document.write('<div style="font-size:10.5px;margin-bottom:4px">');
+  w.document.write('1<sup>st</sup> Visit Date <b>'+toBE(rec.fvd)+'</b>');
+  w.document.write('</div>');
+
+  // === RULES TEXT ===
+  w.document.write('<div style="font-size:8.5px;color:#333;margin-bottom:3px;line-height:1.5;border-top:1px solid #ccc;padding-top:2px">');
+  w.document.write('<b>การบันทึกที่จะ NA:</b> กรณีไม่จำเป็นต้องมีเวชสาร์ใน Content ได้แก่ Follow up, Operative note, Informed consent, Rehabilitation record เมื่อขาดไม่มีกิจกรรม ให้บันทึก ในช่อง NA<br>');
+  w.document.write('<b>การบันทึกที่จะ Missing:</b> กรณีไม่มีเอกสารที่ต้องตรวจ เวชระเบียนไม่ครบ หรือหาไม่เจอ ให้กรอกจำนวน ในช่อง Missing<br>');
+  w.document.write('<b>การบันทึกคะแนน:</b> (1) กรณีมีข้อมูลที่ใช้แต่ละข้อ ให้ 1 คะแนน (2) กรณีไม่มีข้อมูลคะแนนที่แต่ละข้อ ให้ 0 คะแนน (3) กรณีไม่จำเป็นต้องลงในข้อนั้น/ไม่มีข้อมูลในเอกสารที่เรียกร้องเป็นไป NA ให้ NA');
+  w.document.write('</div>');
+
+  // === SCORE TABLE ===
+  w.document.write('<table style="margin-bottom:4px">');
+  w.document.write('<thead><tr style="background:#f8c8c8">');
+  w.document.write('<th style="width:22px;background:#f8c8c8;color:#333">No</th>');
+  w.document.write('<th style="min-width:120px;background:#f8c8c8;color:#333">Contents</th>');
+  w.document.write('<th style="width:22px;background:#f8c8c8;color:#333">NA</th>');
+  w.document.write('<th style="width:24px;background:#f8c8c8;color:#333">Miss</th>');
+  for(let i=1;i<=7;i++) w.document.write('<th style="background:#f8c8c8;color:#333">คะแนน<br>ข้อ '+i+'</th>');
+  w.document.write('<th style="background:#f8c8c8;color:#333">เพิ่ม<br>คะแนน</th>');
+  w.document.write('<th style="background:#f8c8c8;color:#333">คะแนน<br>ที่ได้</th>');
+  w.document.write('<th style="width:50px;background:#f8c8c8;color:#333">หมาย<br>เหตุ</th>');
+  w.document.write('</tr></thead>');
+  w.document.write('<tbody>'+rows+'</tbody></table>');
+
+  // === BOTTOM SECTION ===
+  w.document.write('<div style="font-size:10px;margin-top:4px;line-height:1.7">');
+  w.document.write('คะแนนเต็ม (Full score) รวม <b>'+t.f+'</b> คะแนน');
+  w.document.write(' &nbsp;&nbsp;(คะแนนเต็ม มีมูลค่ากว่า 14 คะแนน สำหรับผู้ป่วยนอกที่ไม่มีqualified : General case)<br>');
+  w.document.write('<span style="visibility:hidden">คะแนนเต็ม (Full score) รวม 00 คะแนน</span>');
+  w.document.write(' &nbsp;&nbsp;(คะแนนเต็ม ไม่น้อยกว่า 18 คะแนน สำหรับผู้ป่วยโรคเรื้อรัง : Chronic case ที่มีการตรวจ follow up อย่างน้อย 1 ครั้ง)<br>');
+  w.document.write('</div>');
+  w.document.write('<div style="font-size:10px;margin-top:2px">');
+  w.document.write('คะแนนที่ได้ (Sum score) รวม <b>'+t.s+'</b> คะแนน &nbsp;&nbsp; ร้อยละ <b>'+t.p+'%</b>');
+  w.document.write('</div>');
+
+  // === OVERALL FINDING ===
+  w.document.write('<div style="font-size:10px;margin-top:4px;line-height:1.7">');
+  w.document.write('<b>ประเมินคุณภาพการบันทึกเวชระเบียนในภาพรวม</b><br>');
+  w.document.write('Overall finding &nbsp;(เลือกเพียง 1 ข้อ)<br>');
+  w.document.write('&nbsp;&nbsp;('+(rec.finding==="none"?'✓':' ')+') &nbsp;Documentation inadequate for meaningful review (ข้อมูลไม่เพียงพอสำหรับการทบทวน)<br>');
+  w.document.write('&nbsp;&nbsp;('+(rec.finding==="no_issue"?'✓':' ')+') &nbsp;No significant medical record issue identified (ไม่มีปัญหาสำคัญจากการทบทวนเวน)<br>');
+  w.document.write('&nbsp;&nbsp;('+(rec.finding==="issue"?'✓':' ')+') &nbsp;Certain issues in question specify (มีปัญหาจากการทบทวนที่ต้องระบุ ระบุ '+(rec.fNote||'.....................')+')<br>');
+  w.document.write('</div>');
+
+  // === FOOTER NOTE ===
+  w.document.write('<div style="font-size:9px;color:#555;margin-top:6px;border-top:1px solid #ccc;padding-top:3px">');
+  w.document.write('หมายเหตุ Rehabilitation record * ให้ในการประเมินคุณภาพการบันทึกระบียนผู้ป่วยสิทธิ์ (ผู้ป่วยนอก/ฉุกเฉิน)');
+  w.document.write('</div>');
+
+  // === AUDIT SIGNATURE ===
+  w.document.write('<div style="font-size:10px;margin-top:8px;text-align:right">');
+  w.document.write('Ward: <b>'+(rec.ward||'MRA')+'</b> | '+(rec.at==="internal"?"Internal":"External")+' | เขต ว.แพทย์: '+(rec.doc||"ไม่มี")+'<br>');
+  w.document.write('Audit by ................................. &nbsp;&nbsp; Audit Date <b>'+toBE(rec.da)+'</b>');
+  w.document.write('</div>');
+
+  w.document.write('</body></html>');
+  w.document.close();
+  setTimeout(()=>w.print(),500);
+}
+
+// ===== REPORT =====
+function rR(app){
+  if(!S.records.length){app.appendChild(h("div",{style:{textAlign:"center",padding:"25px",color:"#94a3b8"}},"ยังไม่มีข้อมูล"));return;}
+  // Date filter
+  const filterDiv=h("div",{className:"cd",style:{display:"flex",gap:"6px",alignItems:"center",flexWrap:"wrap"}},
+    h("label",{style:{fontWeight:"700",fontSize:"11px"}},"📅 เลือกช่วงเดือน:"),
+    dI(S.rptFrom,v=>{S.rptFrom=v;},"จาก"),dI(S.rptTo,v=>{S.rptTo=v;},"ถึง"),
+    h("button",{className:"btn btn-o",style:{padding:"3px 10px",fontSize:"10px"},onClick:()=>{S.rptFrom="";S.rptTo="";ren();}},"ดูทั้งหมด"),
+  );
+  app.appendChild(filterDiv);
+  let recs=S.records;
+  if(S.rptFrom||S.rptTo){recs=recs.filter(r=>{const d=r.da||"";if(S.rptFrom&&d<S.rptFrom)return false;if(S.rptTo&&d>S.rptTo)return false;return true;});}
+  if(!recs.length){app.appendChild(h("div",{style:{textAlign:"center",padding:"15px",color:"#94a3b8"}},"ไม่มีข้อมูลในช่วงนี้"));return;}
+
+  const dateRange=(S.rptFrom?toBE(S.rptFrom):"เริ่มต้น")+" ถึง "+(S.rptTo?toBE(S.rptTo):"ปัจจุบัน");
+  const uniqueHosps=[...new Set(recs.map(r=>r.hospNm||hN(r.hcode)))];
+  const hospNm=uniqueHosps.join(", ");
+  const intExt=recs.filter(r=>r.at==="external").length>=recs.filter(r=>r.at==="internal").length?"External":"Internal";
+
+  // Calc per-content stats
+  const cd=R.map((row,i)=>{let sum=0,full=0,cnt=0;recs.forEach(rec=>{const x=cR(row,rec.sc,rec.na,rec.ms,rec.bn,rec.dd);if(!x.na&&!x.ms){sum+=x.s;full+=x.f;cnt++;}});return{nm:SH[i],sum,full,cnt,pct:full?Math.round(sum/full*10000)/100:0,avg:cnt?(sum/cnt).toFixed(2):"0",avgF:cnt?(full/cnt).toFixed(2):"0"};});
+  const totalSum=recs.reduce((a,r)=>a+r.sum,0);
+  const totalFull=recs.reduce((a,r)=>a+r.full,0);
+  const avgPct=recs.length?(recs.reduce((a,r)=>a+r.pct,0)/recs.length).toFixed(2):0;
+
+  // ===== 1. CHART =====
+  const cd1=h("div",{className:"cd"},
+    h("div",{style:{textAlign:"center",fontSize:"12px",fontWeight:"700",color:"#1e3a5f",marginBottom:"2px"}},"ผลการตรวจประเมินคุณภาพ OPD"),
+    h("div",{style:{textAlign:"center",fontSize:"9.5px",color:"#64748b",marginBottom:"4px"}},"จำนวน "+recs.length+" ราย ช่วงข้อมูล "+dateRange+" รูปแบบการ Audit "+intExt)
+  );
+  const chart=h("div",{className:"bar-chart"});
+  cd.forEach((d,i)=>{chart.appendChild(h("div",{className:"bar-col"},h("div",{className:"val",style:{color:CL[i]}},String(d.pct)),h("div",{className:"bar",style:{height:Math.max(2,d.pct*1.5)+"px",background:CL[i]}}),h("div",{className:"lbl"},d.nm)));});
+  cd1.appendChild(chart);app.appendChild(cd1);
+
+  // ===== 2. SUMMARY TABLE (แยกตาม รพ.) =====
+  // Group records by hospital
+  const hospGrp={};
+  recs.forEach(rec=>{
+    const key=rec.hcode||"unknown";
+    if(!hospGrp[key])hospGrp[key]={hcode:key,name:rec.hospNm||hN(key),recs:[]};
+    hospGrp[key].recs.push(rec);
+  });
+  const hospKeys=Object.keys(hospGrp).sort((a,b)=>(hospGrp[a].name||"").localeCompare(hospGrp[b].name||""));
+
+  const cd2=h("div",{className:"cd"},
+    h("div",{style:{textAlign:"center",fontSize:"11px",fontWeight:"700",color:"#1e3a5f",marginBottom:"2px"}},"รายงานผลการตรวจประเมินคุณภาพ OPD แยกตามหน่วยบริการ (Sum คะแนนทั้งหมด)"),
+    h("div",{style:{textAlign:"center",fontSize:"9px",color:"#64748b",marginBottom:"4px"}},"เขตสุขภาพที่ 1 ช่วงข้อมูล "+dateRange+" รูปแบบการ Audit "+intExt)
+  );
+  const tw1=h("div",{style:{overflowX:"auto"}});const t1=h("table",{className:"rl"});
+  t1.appendChild(h("thead",null,h("tr",null,...["ที่","หน่วยบริการ",...SH,"Sum","Full","Percent"].map(x=>h("th",null,x)))));
+  const tb1=h("tbody");
+
+  // Per-hospital data rows
+  hospKeys.forEach((key,hi)=>{
+    const g=hospGrp[key];
+    const hcd=R.map((row)=>{let sum=0,full=0;g.recs.forEach(rec=>{const x=cR(row,rec.sc,rec.na,rec.ms,rec.bn,rec.dd);if(!x.na&&!x.ms){sum+=x.s;full+=x.f;}});return{sum,full};});
+    const hTotalSum=g.recs.reduce((a,r)=>a+r.sum,0);
+    const hTotalFull=g.recs.reduce((a,r)=>a+r.full,0);
+    const hPct=hTotalFull?(hTotalSum/hTotalFull*100).toFixed(2):"0";
+    const dr=h("tr",null,h("td",null,String(hi+1)),h("td",{style:{textAlign:"left",fontSize:"9px"}},g.name+" ("+g.recs.length+")"));
+    hcd.forEach(d=>dr.appendChild(h("td",{style:{fontWeight:"600"}},String(d.sum))));
+    dr.appendChild(h("td",{style:{fontWeight:"700"}},String(hTotalSum)));
+    dr.appendChild(h("td",null,String(hTotalFull)));
+    dr.appendChild(h("td",{style:{fontWeight:"700",color:hPct>=80?"#16a34a":"#e74c3c"}},String(hPct)));
+    tb1.appendChild(dr);
+  });
+
+  // Sum row
+  const sr=h("tr",{style:{background:"#f1f5f9",fontWeight:"700"}},h("td",{colSpan:"2"},"Sum"));
+  cd.forEach(d=>sr.appendChild(h("td",null,String(d.sum))));sr.appendChild(h("td",null,String(totalSum)));sr.appendChild(h("td",null,""));sr.appendChild(h("td",null,""));tb1.appendChild(sr);
+  // Full row
+  const fr=h("tr",{style:{background:"#f1f5f9",fontWeight:"700"}},h("td",{colSpan:"2"},"Full"));
+  cd.forEach(d=>fr.appendChild(h("td",null,String(d.full))));fr.appendChild(h("td",null,""));fr.appendChild(h("td",null,String(totalFull)));fr.appendChild(h("td",null,""));tb1.appendChild(fr);
+  // Percentage row
+  const pr=h("tr",{style:{background:"#fef3c7",fontWeight:"700"}},h("td",{colSpan:"2"},"Percentage"));
+  cd.forEach(d=>pr.appendChild(h("td",{style:{color:d.pct>=80?"#16a34a":"#e74c3c"}},String(d.pct))));pr.appendChild(h("td",null,""));pr.appendChild(h("td",null,""));pr.appendChild(h("td",{style:{fontSize:"12px",color:avgPct>=80?"#16a34a":"#e74c3c"}},String(avgPct)));tb1.appendChild(pr);
+  t1.appendChild(tb1);tw1.appendChild(t1);cd2.appendChild(tw1);app.appendChild(cd2);
+
+  // ===== 3. AVG TABLE (แยกตาม รพ.) =====
+  const cd3=h("div",{className:"cd"},
+    h("div",{style:{textAlign:"center",fontSize:"11px",fontWeight:"700",color:"#1e3a5f",marginBottom:"4px"}},"รายงานแยกตามหน่วยบริการ (Avg คะแนนเฉลี่ยรายข้อ)")
+  );
+  const tw2=h("div",{style:{overflowX:"auto"}});const t2=h("table",{className:"rl"});
+  t2.appendChild(h("thead",null,h("tr",null,...["ที่","หน่วยบริการ",...SH,"Sum","Full","Percent"].map(x=>h("th",null,x)))));
+  const tb2=h("tbody");
+
+  hospKeys.forEach((key,hi)=>{
+    const g=hospGrp[key];
+    const n=g.recs.length;
+    const hcd=R.map((row)=>{let sum=0,full=0,cnt=0;g.recs.forEach(rec=>{const x=cR(row,rec.sc,rec.na,rec.ms,rec.bn,rec.dd);if(!x.na&&!x.ms){sum+=x.s;full+=x.f;cnt++;}});return{avg:cnt?(sum/cnt).toFixed(2):"0"};});
+    const hTotalSum=g.recs.reduce((a,r)=>a+r.sum,0);
+    const hTotalFull=g.recs.reduce((a,r)=>a+r.full,0);
+    const hPct=hTotalFull?(hTotalSum/hTotalFull*100).toFixed(2):"0";
+    const avgR=h("tr",null,h("td",null,String(hi+1)),h("td",{style:{textAlign:"left",fontSize:"9px"}},g.name+" (n="+n+")"));
+    hcd.forEach(d=>avgR.appendChild(h("td",null,d.avg)));
+    avgR.appendChild(h("td",{style:{fontWeight:"700"}},(hTotalSum/n).toFixed(2)));
+    avgR.appendChild(h("td",null,(hTotalFull/n).toFixed(2)));
+    avgR.appendChild(h("td",{style:{fontWeight:"700",color:hPct>=80?"#16a34a":"#e74c3c"}},String(hPct)));
+    tb2.appendChild(avgR);
+  });
+
+  t2.appendChild(tb2);tw2.appendChild(t2);cd3.appendChild(tw2);app.appendChild(cd3);
+
+  // ===== 4. ANALYSIS =====
+  const lowItems=cd.filter(d=>d.pct<80&&d.pct>0).sort((a,b)=>a.pct-b.pct);
+  const highItems=cd.filter(d=>d.pct>=80).sort((a,b)=>b.pct-a.pct);
+  const failRecs=recs.filter(r=>r.pct<80);
+
+  let aHTML="<b style='font-size:13px'>📌 บทวิเคราะห์ผลการตรวจประเมินคุณภาพเวชระเบียน OPD/ER</b>\n\n";
+  aHTML+="<b>1. ข้อมูลทั่วไป:</b>\n";
+  aHTML+="   • หน่วยบริการ: <b>"+hospNm+"</b>\n";
+  aHTML+="   • จำนวนเวชระเบียนที่ตรวจประเมิน: <b>"+recs.length+"</b> ราย\n";
+  aHTML+="   • ช่วงเวลาที่ตรวจสอบ: "+dateRange+"\n";
+  aHTML+="   • ประเภทการตรวจ: <b>"+intExt+"</b>\n\n";
+
+  aHTML+="<b>2. ผลการประเมินภาพรวม:</b>\n";
+  aHTML+="   • คะแนนเฉลี่ยรวม: <b>"+avgPct+"%</b> "+(+avgPct>=80?"✅ ผ่านเกณฑ์":"❌ ไม่ผ่านเกณฑ์ (เกณฑ์ ≥80%)")+"\n";
+  aHTML+="   • คะแนนรวมเฉลี่ยต่อราย: <b>"+(totalSum/recs.length).toFixed(1)+"</b> จากเต็ม <b>"+(totalFull/recs.length).toFixed(1)+"</b>\n\n";
+
+  aHTML+="<b>3. ผลวิเคราะห์รายหมวด:</b>\n";
+  if(highItems.length){
+    aHTML+="   ✅ <b>หมวดที่ผ่านเกณฑ์ (≥80%):</b>\n";
+    highItems.forEach(d=>{aHTML+="      • "+d.nm+" = <b>"+d.pct+"%</b> ("+d.sum+"/"+d.full+")\n";});
+    aHTML+="\n";
+  }
+  if(lowItems.length){
+    aHTML+="   ❌ <b>หมวดที่ไม่ผ่านเกณฑ์ (<80%):</b>\n";
+    lowItems.forEach(d=>{aHTML+="      • "+d.nm+" = <b style='color:#dc2626'>"+d.pct+"%</b> ("+d.sum+"/"+d.full+") — ต้องปรับปรุง\n";});
+    aHTML+="\n";
+  }
+  const zeroItems=cd.filter(d=>d.pct===0&&d.cnt===0);
+  if(zeroItems.length){
+    aHTML+="   ⬜ <b>หมวดที่ไม่ได้ประเมิน (NA ทั้งหมด):</b> "+zeroItems.map(d=>d.nm).join(", ")+"\n\n";
+  }
+
+  if(failRecs.length){
+    aHTML+="<b>4. รายที่คะแนนต่ำกว่าเกณฑ์ (<80%):</b>\n";
+    failRecs.forEach((r,i)=>{aHTML+="   "+(i+1)+". HN <b>"+r.hn+"</b> ("+(r.hname||"-")+") Dx:"+(r.dx||"-")+" = <b style='color:#dc2626'>"+r.pct+"%</b> ("+r.sum+"/"+r.full+")\n";});
+    aHTML+="\n";
+  }
+
+  aHTML+="<b>5. ข้อเสนอแนะ/แนวทางปรับปรุง:</b>\n";
+  if(lowItems.length){
+    aHTML+="   • ควรจัดอบรม/ทบทวนแนวทางการบันทึกเวชระเบียนในหมวด <b>"+lowItems.map(d=>d.nm).join(", ")+"</b>\n";
+    aHTML+="   • จัดทำ Checklist การบันทึกเวชระเบียนให้ครบถ้วนตามเกณฑ์ MRA ก่อนปิดชาร์ท\n";
+    aHTML+="   • กำหนดผู้รับผิดชอบติดตามคุณภาพการบันทึกในแต่ละหมวดที่ไม่ผ่านเกณฑ์\n";
+    aHTML+="   • นำผลการประเมินเข้าที่ประชุมคณะกรรมการเวชระเบียนเพื่อวางแผนปรับปรุง\n";
+  }
+  if(+avgPct>=80){
+    aHTML+="   • ผลประเมินภาพรวมอยู่ในเกณฑ์ดี ควรรักษามาตรฐานอย่างต่อเนื่อง\n";
+    aHTML+="   • ควร Feedback ผลการประเมินให้แพทย์/พยาบาลผู้เกี่ยวข้องทราบ\n";
+  } else {
+    aHTML+="   • ควรทบทวนและปรับปรุงคุณภาพการบันทึกเวชระเบียนให้ได้ ≥80%\n";
+    aHTML+="   • พิจารณาจัดทำ Clinical audit round เพื่อติดตามการปรับปรุง\n";
+  }
+  aHTML+="   • ควรประเมินซ้ำในรอบถัดไปเพื่อติดตามผลการปรับปรุง\n";
+
+  const aDiv=h("div",{className:"analysis"});aDiv.style.whiteSpace="pre-line";aDiv.innerHTML=aHTML;app.appendChild(aDiv);
+
+  // ===== 5. RECORD LIST =====
+  const cd4=h("div",{className:"cd"},h("div",{style:{fontSize:"11px",fontWeight:"700",color:"#1e3a5f",marginBottom:"3px"}},"📋 รายการ ("+recs.length+" ราย)"));
+  const tw3=h("div",{style:{overflowX:"auto"}});const t3=h("table",{className:"rl"});
+  t3.appendChild(h("thead",null,h("tr",null,...["#","รพ.","HN","ชื่อ","Dx","Sum","Full","%","Audit","🖨"].map(x=>h("th",null,x)))));
+  const tb3=h("tbody");
+  recs.forEach((r,i)=>{tb3.appendChild(h("tr",null,h("td",null,String(i+1)),h("td",{style:{textAlign:"left",fontSize:"9px"}},r.hospNm||""),h("td",{style:{fontWeight:"700",color:"#2563eb"}},r.hn),h("td",{style:{textAlign:"left",fontSize:"9px"}},r.hname||""),h("td",{style:{textAlign:"left",fontSize:"9px"}},r.dx||""),h("td",{style:{fontWeight:"700"}},String(r.sum)),h("td",null,String(r.full)),h("td",{style:{fontWeight:"700",color:r.pct>=80?"#16a34a":r.pct>=60?"#f59e0b":"#dc2626"}},String(r.pct)),h("td",null,r.daStr||""),h("td",null,h("button",{className:"btn btn-o",style:{padding:"1px 4px",fontSize:"8px"},onClick:()=>printCase(r)},"🖨"))));});
+  t3.appendChild(tb3);tw3.appendChild(t3);cd4.appendChild(tw3);app.appendChild(cd4);
+
+  // Summary footer
+  app.appendChild(h("div",{className:"cd",style:{fontSize:"10px",color:"#475569"}},
+    h("div",null,"จำนวนเวชระเบียนที่ Audit: ",h("b",null,String(recs.length))," ฉบับ"),
+    h("div",null,"Sum Score: ",h("b",null,String(totalSum))," คะแนน"),
+    h("div",null,"Full Score: ",h("b",null,String(totalFull))," คะแนน"),
+    h("div",null,"ผลการตรวจสอบความสมบูรณ์: ",h("b",{style:{color:avgPct>=80?"#16a34a":"#dc2626"}},avgPct+"%")),
+  ));
+
+  app.appendChild(h("div",{style:{display:"flex",gap:"4px",justifyContent:"center",margin:"6px 0 16px"}},
+    h("button",{className:"btn btn-p",onClick:()=>{S.tab="form";ren();}},"← กลับบันทึก"),
+    h("button",{className:"btn btn-o",onClick:()=>window.print()},"🖨 พิมพ์หน้านี้"),
+    h("button",{className:"btn btn-o",onClick:()=>{if(confirm("ลบข้อมูลทั้งหมด?")){S.records=[];sv();ren();}}},"🗑 ล้าง"),
+  ));
+}
+
+function rP(app){
+  const p=S.pop;const row=R.find(r=>r.no===p.rn);const sub=row?.s.find(x=>x.c===p.c);
+  if(!sub){S.pop=null;return;}const cv=gV(p.rn,p.c);const canNA=!!CNA[p.rn+"-"+p.c];
+  app.appendChild(h("div",{className:"pov",onClick:()=>{S.pop=null;ren();}}));
+  const px=Math.min(Math.max(4,p.x-150),window.innerWidth-350),py=Math.min(p.y,window.innerHeight-260);
+  const btns=h("div",{style:{display:"flex",gap:"4px",justifyContent:"center",flexWrap:"wrap"}},
+    h("button",{className:"pb ps"+(cv===1?" sl":""),onClick:()=>{S.sc[p.rn+"-"+p.c]=1;S.pop=null;ren();}},"✓ ผ่าน(1)"),
+    h("button",{className:"pb fl"+(cv===0?" sl":""),onClick:()=>{S.sc[p.rn+"-"+p.c]=0;S.pop=null;ren();}},"✗ ไม่ผ่าน(0)"));
+  if(canNA)btns.appendChild(h("button",{className:"pb pna"+(cv==="N"?" sl":""),onClick:()=>{S.sc[p.rn+"-"+p.c]="N";S.pop=null;ren();}},"N/A"));
+  const popup=h("div",{className:"pop",style:{left:px+"px",top:py+"px"}},h("div",{style:{fontSize:"8.5px",color:"#94a3b8"}},row.nm+" → ข้อ"+p.c),h("h4",null,"📋 "+sub.l),h("div",{className:"det"},sub.d),btns);
+  if(row.hB)popup.appendChild(h("div",{className:"bns"},"💡 "+row.bD));
+  if(canNA)popup.appendChild(h("div",{style:{marginTop:"3px",padding:"2px 4px",background:"#fefce8",borderRadius:"3px",fontSize:"9px",color:"#854d0e"}},"💡 ข้อนี้ NA ได้ตามเกณฑ์"));
+  app.appendChild(popup);
+}
+
+// ===== SAVE WITH DATA =====
+function saveWithData(){
+  if(!S.records.length){alert("ไม่มีข้อมูลให้บันทึก");return;}
+  let src=document.documentElement.outerHTML;
+  const dataStr="const _ED="+JSON.stringify(S.records)+";";
+  src=src.replace(/const _ED=\[.*?\];/,"const _ED=[];");
+  src=src.replace("const _ED=[];",dataStr);
+  const blob=new Blob(["<!DOCTYPE html><html lang=\"th\">"+src+"</html>"],{type:"text/html;charset=utf-8"});
+  const url="https://script.google.com/macros/s/AKfycbxwK9OipKfnJeCbf62rrLgmlIQqu4r2-0K2NbIkbUvdhYuwp5xjvBGVEGjNvNx7z1iNHw/exec";
+  const a=document.createElement("a");
+  a.href=url;a.download="MRA-Pro-Audit.html";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  alert("✅ บันทึกไฟล์พร้อมข้อมูล "+S.records.length+" ราย เรียบร้อย\nเอาไฟล์นี้ไปเปิดเครื่องไหนก็มีข้อมูลพร้อมใช้");
+}
+
+ren();
+</script>
+</body></html></html>
