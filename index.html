@@ -495,13 +495,36 @@ function saveWithData(){
   src=src.replace(/const _ED=\[.*?\];/,"const _ED=[];");
   src=src.replace("const _ED=[];",dataStr);
   const blob=new Blob(["<!DOCTYPE html><html lang=\"th\">"+src+"</html>"],{type:"text/html;charset=utf-8"});
-  const url="https://script.google.com/macros/s/AKfycbxwK9OipKfnJeCbf62rrLgmlIQqu4r2-0K2NbIkbUvdhYuwp5xjvBGVEGjNvNx7z1iNHw/exec";
+  
   const a=document.createElement("a");
-  a.href=url;a.download="MRA-Pro-Audit.html";
+  a.href=URL.createObjectURL(blob);
   document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
   alert("✅ บันทึกไฟล์พร้อมข้อมูล "+S.records.length+" ราย เรียบร้อย\nเอาไฟล์นี้ไปเปิดเครื่องไหนก็มีข้อมูลพร้อมใช้");
 }
 
 ren();
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbxwK9OipKfnJeCbf62rrLgm1I0Qu4r2-0K2NbIkbUvdhYuwp5xjvBGVEGjNvNx7z1iNHw/exec"; 
+
+function saveToCloud() {
+  if(!S.records.length) return;
+  
+  fetch(GAS_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: JSON.stringify({
+      action: "save",
+      records: S.records
+    })
+  })
+  .then(() => console.log("Data sent to Sheets"))
+  .catch(err => console.error("Error:", err));
+}
+
+// สั่งให้ส่งข้อมูลเข้า Sheets ทุกครั้งที่มีการเคลียร์หรือวาดตารางใหม่
+const originalRen = ren;
+ren = function() {
+  originalRen.apply(this, arguments);
+  saveToCloud();
+};
 </script>
 </body></html></html>
